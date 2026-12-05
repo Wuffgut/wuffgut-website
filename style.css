@@ -1,218 +1,109 @@
-/* Wuffgut – Shop-Gerüst. Aufgebaut auf dem Grundgerüst aus dem Paket Website (james_website bauen), erweitert um Shop-Seiten.
-   Keine Schriften, Skripte oder Bilder aus dem Netz. Farben nur über die Variablen unten.
-   Kontraste (nachgerechnet, WCAG-Formel):
-   Waldgrün #2E5E4E auf Weiß 7,4:1 · auf Creme #FFFBF0 7,2:1 · Weiß auf Waldgrün 7,4:1
-   Text #1F2A24 auf Weiß 14,8:1 · auf Creme 14,3:1 · auf Orange #E8833A 5,5:1
-   Leise #5A6660 auf Weiß 6,0:1 · auf Creme 5,8:1 · auf Hellgrün #E6EFE9 5,1:1
-   Orange dunkel #B5541C auf Weiß 4,9:1 · auf Creme 4,8:1 · Weiß auf #B5541C 4,9:1
-   Orange hell #E8833A auf Weiß nur 2,7:1 → nur für Flächen, Linien und Schilder mit dunkler Schrift */
+/* Packstart Website-Grundgerüst „Agentur“ (Paket Website, PAKETE-70). Handy zuerst, keine Schriften oder Bilder aus dem Netz.
+   Stilrichtung über <body class="stil-warm | stil-klar | stil-kraeftig">, Farben nur über die Variablen unten. */
 :root {
-  --weiss: #FFFFFF; --creme: #FFFBF0; --gruen: #2E5E4E; --gruen-hell: #E6EFE9;
-  --orange: #E8833A; --orange-dunkel: #B5541C;
-  --tinte: #1F2A24; --leise: #5A6660; --linie: rgba(31,42,36,.12);
+  --papier: #F6F1EA; --tinte: #1F1A17; --leise: #6B625B; --linie: rgba(31,26,23,.14);
+  --akzent: #9E3D2F; --akzent-hell: #E9D6CB; --flaeche: #EDE4D9;
   --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --text: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --breit: 1160px; --rand: clamp(20px, 5vw, 56px); --rund: 18px;
+  --breit: 1180px; --rand: clamp(20px, 5vw, 56px);
 }
+body.stil-klar { --papier: #F4F5F2; --tinte: #111412; --leise: #5C635E; --akzent: #1F5C4A; --akzent-hell: #D5E4DD; --flaeche: #E6EAE5;
+  --display: Bahnschrift, "DIN Alternate", "Avenir Next Condensed", Futura, "Segoe UI", sans-serif; }
+body.stil-kraeftig { --papier: #F2EEE6; --tinte: #14110F; --leise: #5E554D; --akzent: #D2491E; --akzent-hell: #F3D3C4; --flaeche: #1C1815;
+  --display: Rockwell, "Roboto Slab", "Courier New", Georgia, serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { background: var(--weiss); color: var(--tinte); font: 400 clamp(16px, .6vw + 13px, 18px)/1.65 var(--text); }
-img, svg { display: block; max-width: 100%; height: auto; }
-a { color: var(--gruen); text-underline-offset: 4px; }
-a:hover { color: var(--orange-dunkel); }
-:focus-visible { outline: 3px solid var(--orange-dunkel); outline-offset: 3px; }
+body { background: var(--papier); color: var(--tinte); font: 400 clamp(17px, 1.05vw + 12px, 19px)/1.6 var(--text); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
 .huelle { width: min(100% - 2 * var(--rand), var(--breit)); margin-inline: auto; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* Hinweisband: Vorschau */
-.band { background: var(--gruen); color: var(--weiss); font-size: 14px; text-align: center; padding: 8px 16px; }
-
-/* Kopf mit Shop-Navigation */
-.kopf { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linie); }
-.kopf .huelle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 14px 0; }
-.marke { display: inline-flex; align-items: center; gap: 10px; font: 600 26px/1 var(--display); color: var(--gruen); text-decoration: none; letter-spacing: -.01em; }
-.marke svg { width: 30px; height: 30px; }
-.hauptmenue { order: 3; width: 100%; display: flex; gap: 6px 22px; overflow-x: auto; font-size: 15px; padding-bottom: 2px; }
-.hauptmenue a { color: var(--tinte); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 2px solid transparent; }
-.hauptmenue a:hover, .hauptmenue a[aria-current="page"] { color: var(--gruen); border-bottom-color: var(--orange); }
-.korb-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--gruen); text-decoration: none; border: 1.5px solid var(--gruen); border-radius: 999px; padding: 8px 16px; }
-.korb-link:hover { background: var(--gruen); color: var(--weiss); }
-.korb-link svg { width: 18px; height: 18px; }
-
-/* Knöpfe */
-.knopf { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; background: var(--gruen); color: var(--weiss); text-decoration: none; font: 600 16px/1.2 var(--text); border: 0; border-radius: 999px; cursor: pointer; transition: transform .2s, background .2s; }
-.knopf:hover { background: var(--orange-dunkel); color: var(--weiss); transform: translateY(-1px); }
-.knopf.leise { background: transparent; color: var(--gruen); box-shadow: inset 0 0 0 1.5px var(--gruen); }
-.knopf.leise:hover { background: var(--gruen); color: var(--weiss); }
-.knopf[aria-disabled="true"], .knopf:disabled { background: var(--gruen-hell); color: var(--leise); cursor: not-allowed; transform: none; box-shadow: none; }
-
-/* Platzhalter deutlich markieren */
-.platzhalter { display: inline-block; background: var(--creme); border: 1.5px dashed var(--orange); border-radius: 8px; padding: 2px 10px; color: var(--tinte); font-size: .92em; }
-.platzhalter-box { background: var(--creme); border: 2px dashed var(--orange); border-radius: var(--rund); padding: clamp(20px, 3vw, 32px); }
-.schild { display: inline-block; background: var(--orange); color: var(--tinte); font: 700 12px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
-
-/* Bühne */
-.buehne { padding: clamp(56px, 9vw, 128px) 0 clamp(48px, 7vw, 96px); background: var(--creme); }
-.buehne .huelle { display: grid; gap: 40px; align-items: center; }
-.dachzeile { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--orange-dunkel); font-weight: 700; margin-bottom: 18px; }
-.buehne h1 { font: 500 clamp(42px, 7.5vw, 96px)/1 var(--display); letter-spacing: -.025em; color: var(--tinte); max-width: 13ch; }
-.buehne h1 em { font-style: italic; color: var(--gruen); }
-.buehne .unter { max-width: 38ch; margin-top: 24px; font-size: clamp(18px, 1.2vw + 12px, 22px); color: var(--leise); }
-.aufrufe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.buehne-bild { aspect-ratio: 1; border-radius: 50%; background: var(--gruen-hell); display: grid; place-items: center; position: relative; max-width: 460px; width: 100%; justify-self: center; }
-.buehne-bild svg { width: 46%; color: var(--gruen); }
-.buehne-bild .schild { position: absolute; bottom: 12%; }
-
+/* Kopf: Wortmarke links, ein einziger klarer Aufruf rechts */
+.kopf { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--papier) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linie); }
+.kopf .huelle { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.marke { font: 600 22px/1 var(--display); letter-spacing: -.01em; text-decoration: none; }
+.kopf nav { display: none; gap: 28px; font-size: 15px; }
+.kopf nav a { text-decoration: none; color: var(--leise); }
+.kopf nav a:hover { color: var(--tinte); }
+.knopf { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; background: var(--tinte); color: var(--papier); text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: .01em; border-radius: 2px; transition: transform .2s, background .2s; }
+.knopf:hover { background: var(--akzent); transform: translateY(-1px); }
+.knopf.leise { background: transparent; color: var(--tinte); box-shadow: inset 0 0 0 1.5px var(--tinte); }
+.knopf.leise:hover { background: var(--tinte); color: var(--papier); }
+/* Bühne: große Schrift, links bündig, Akzent als Form statt Kasten */
+.buehne { position: relative; overflow: hidden; padding: clamp(56px, 10vw, 140px) 0 clamp(48px, 8vw, 110px); }
+.buehne .dachzeile { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--akzent); font-weight: 600; margin-bottom: 22px; }
+.buehne h1 { font: 500 clamp(46px, 9.5vw, 128px)/.95 var(--display); letter-spacing: -.03em; max-width: 12ch; }
+.buehne h1 em { font-style: italic; color: var(--akzent); }
+.buehne .unter { max-width: 34ch; margin-top: 28px; font-size: clamp(18px, 1.4vw + 12px, 23px); color: var(--leise); }
+.buehne .aufrufe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.buehne .form { position: absolute; right: -12vw; top: 8%; width: min(62vw, 640px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--akzent-hell), transparent 70%); z-index: -1; }
+.buehne .bild { margin-top: 48px; aspect-ratio: 4 / 5; background: var(--flaeche); overflow: hidden; }
+.buehne .bild img { width: 100%; height: 100%; object-fit: cover; }
 /* Abschnitte */
-.abschnitt { padding: clamp(64px, 8vw, 120px) 0; }
-.abschnitt.creme { background: var(--creme); }
-.kopfzeile { display: grid; gap: 10px; margin-bottom: clamp(32px, 4vw, 56px); max-width: 60ch; }
-.nummer { font: 700 13px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--orange-dunkel); }
-h1.seite, .abschnitt h2 { font: 500 clamp(32px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.02em; }
-.abschnitt h2 em { font-style: italic; color: var(--gruen); }
-.kopfzeile p { color: var(--leise); font-size: 1.08em; }
-.text { max-width: 62ch; }
-.text p + p, .text p + h3, .text ul + p { margin-top: 1em; }
-.text h3 { font: 500 26px/1.2 var(--display); margin-top: 1.6em; }
-.text ul { margin: .8em 0 0 1.2em; }
-
-/* Kategorien */
-.kategorien { display: grid; gap: 20px; }
-.kategorie { display: grid; gap: 14px; padding: 28px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); text-decoration: none; color: var(--tinte); transition: transform .2s, box-shadow .2s; }
-.kategorie:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(31,42,36,.08); color: var(--tinte); }
-.kategorie .symbol { width: 64px; height: 64px; border-radius: 50%; background: var(--gruen-hell); display: grid; place-items: center; color: var(--gruen); }
-.kategorie .symbol svg { width: 32px; }
-.kategorie h3 { font: 500 28px/1.1 var(--display); }
-.kategorie p { color: var(--leise); }
-.kategorie .weiter { font-weight: 600; color: var(--gruen); }
-
-/* Produktkarten */
-.raster { display: grid; gap: 28px; }
-.produkt { display: grid; gap: 12px; align-content: start; text-decoration: none; color: var(--tinte); }
-.produkt:hover { color: var(--tinte); }
-.produkt:hover .foto { box-shadow: 0 14px 30px rgba(31,42,36,.08); }
-.foto { aspect-ratio: 1; border-radius: var(--rund); background: var(--gruen-hell); display: grid; place-items: center; position: relative; transition: box-shadow .2s; }
-.foto svg { width: 34%; color: var(--gruen); opacity: .55; }
-.foto .schild { position: absolute; top: 14px; left: 14px; }
-.foto .hinweis { position: absolute; bottom: 14px; font-size: 13px; color: var(--leise); }
-.produkt h3 { font: 600 19px/1.3 var(--text); }
-.produkt .kat { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--leise); }
-.preis { font-weight: 600; color: var(--gruen); }
-
-/* Produktseite */
-.brotkrumen { font-size: 14px; color: var(--leise); padding: 20px 0 0; }
-.brotkrumen a { color: var(--leise); }
-.produktseite { display: grid; gap: clamp(28px, 5vw, 64px); padding: 28px 0 clamp(64px, 8vw, 110px); }
-.produktseite h1 { font: 500 clamp(32px, 4vw, 48px)/1.1 var(--display); letter-spacing: -.015em; }
-.produktseite .preis { font-size: 24px; margin-top: 10px; }
-.produktseite .kleingedruckt { font-size: 14px; color: var(--leise); margin-top: 4px; }
-.kaufen { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 28px 0; }
-.menge { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
-.menge input { width: 72px; padding: 12px; border: 1.5px solid var(--linie); border-radius: 12px; font: inherit; }
-.eckdaten { border-top: 1px solid var(--linie); margin-top: 8px; }
-.eckdaten div { display: grid; grid-template-columns: 11em 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--linie); font-size: 15px; }
-.eckdaten dt { color: var(--leise); }
-
-/* Warenkorb */
-.korb { display: grid; gap: 32px; }
-.korb-tabelle { width: 100%; border-collapse: collapse; font-size: 15px; }
-.korb-tabelle th { text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--leise); padding: 10px 8px; border-bottom: 1px solid var(--linie); }
-.korb-tabelle td { padding: 18px 8px; border-bottom: 1px solid var(--linie); vertical-align: middle; }
-.korb-summe { background: var(--creme); border-radius: var(--rund); padding: 28px; display: grid; gap: 12px; align-content: start; }
-.korb-summe div { display: flex; justify-content: space-between; gap: 12px; }
-.korb-summe .gesamt { font-weight: 700; border-top: 1px solid var(--linie); padding-top: 12px; }
-
-/* Über-uns-Teaser, Aussage */
-.aussage { background: var(--gruen); color: var(--weiss); }
-.aussage .huelle { display: grid; gap: 28px; }
-.aussage blockquote { font: 400 clamp(28px, 3.8vw, 48px)/1.2 var(--display); letter-spacing: -.01em; max-width: 24ch; }
-.aussage blockquote::before { content: ""; display: block; width: 56px; height: 4px; background: var(--orange); margin-bottom: 26px; border-radius: 2px; }
-.aussage a.knopf { background: var(--weiss); color: var(--gruen); }
-.aussage a.knopf:hover { background: var(--creme); color: var(--gruen); }
-
-/* Newsletter */
-.newsletter { display: grid; gap: 24px; align-items: center; }
-.formular { display: grid; gap: 12px; }
-.formular label { font-weight: 600; font-size: 15px; }
-.formular input[type="email"] { padding: 14px 18px; border: 1.5px solid rgba(31,42,36,.3); border-radius: 999px; font: inherit; background: var(--weiss); }
-.formular .zeile { display: flex; flex-wrap: wrap; gap: 10px; }
-.formular .zeile input { flex: 1 1 240px; }
-.formular .hinweis { font-size: 14px; color: var(--leise); }
-
-/* FAQ */
-.faq details { border-bottom: 1px solid var(--linie); padding: 20px 0; }
-.faq details:first-child { border-top: 1px solid var(--linie); }
-.faq summary { cursor: pointer; font: 600 18px/1.4 var(--text); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--orange-dunkel); font-size: 24px; line-height: 1; }
-.faq details[open] summary::after { content: "–"; }
-.faq details p { margin-top: 12px; color: var(--leise); max-width: 62ch; }
-
-/* Kontaktkarten */
-.kanaele { display: grid; gap: 20px; }
-.kanal { padding: 28px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); display: grid; gap: 10px; align-content: start; }
-.kanal h3 { font: 500 26px/1.15 var(--display); }
-.kanal p { color: var(--leise); }
-
-/* Fuß */
-.fuss { background: var(--creme); padding: 64px 0 40px; font-size: 15px; border-top: 1px solid var(--linie); }
-.fuss .spalten { display: grid; gap: 32px; }
-.fuss h2 { font: 700 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--orange-dunkel); margin-bottom: 14px; }
-.fuss ul { list-style: none; display: grid; gap: 8px; }
-.fuss a { color: var(--tinte); text-decoration: none; }
-.fuss a:hover { color: var(--gruen); text-decoration: underline; }
-.fuss .unten { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--linie); color: var(--leise); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-
-@media (min-width: 720px) {
-  .kategorien { grid-template-columns: repeat(2, 1fr); }
-  .raster { grid-template-columns: repeat(2, 1fr); }
-  .kanaele { grid-template-columns: repeat(3, 1fr); }
-  .fuss .spalten { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
-}
-@media (min-width: 960px) {
-  .hauptmenue { order: 0; width: auto; }
-  .buehne .huelle { grid-template-columns: 1.3fr .7fr; }
-  .kategorien { grid-template-columns: repeat(4, 1fr); }
-  .raster { grid-template-columns: repeat(3, 1fr); }
-  .produktseite { grid-template-columns: 1fr 1fr; align-items: start; }
-  .korb { grid-template-columns: 1.6fr 1fr; align-items: start; }
-  .aussage .huelle { grid-template-columns: 1.4fr .6fr; align-items: end; }
-  .newsletter { grid-template-columns: 1fr 1fr; }
+.abschnitt { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--linie); }
+.abschnitt .kopfzeile { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vw, 64px); }
+.abschnitt .nummer { font: 500 14px/1 var(--text); letter-spacing: .14em; color: var(--akzent); }
+.abschnitt h2 { font: 500 clamp(34px, 5vw, 64px)/1.02 var(--display); letter-spacing: -.02em; max-width: 16ch; }
+/* Leistungen als redaktionelle Liste, nicht als Karten */
+.liste { list-style: none; }
+.liste li { display: grid; grid-template-columns: 3.2em 1fr; gap: 6px 18px; padding: 26px 0; border-top: 1px solid var(--linie); }
+.liste li:last-child { border-bottom: 1px solid var(--linie); }
+.liste .nr { font: 500 15px/1.9 var(--text); color: var(--leise); }
+.liste h3 { font: 500 clamp(24px, 2.6vw, 34px)/1.15 var(--display); }
+.liste p { grid-column: 2; color: var(--leise); max-width: 52ch; }
+/* Zitat oder Haltung: eine große Aussage */
+.aussage { background: var(--flaeche); }
+body.stil-kraeftig .aussage { color: var(--papier); }
+.aussage blockquote { font: 400 clamp(28px, 4.4vw, 56px)/1.15 var(--display); letter-spacing: -.015em; max-width: 22ch; }
+.aussage blockquote::before { content: ""; display: block; width: 56px; height: 4px; background: var(--akzent); margin-bottom: 28px; }
+/* Produkte (für Shops): große Zeilen mit Bildfläche */
+.produkte { display: grid; gap: clamp(28px, 4vw, 48px); }
+.produkt { display: grid; gap: 18px; }
+.produkt .flaeche { aspect-ratio: 4 / 5; background: var(--flaeche); display: grid; place-items: center; overflow: hidden; }
+.produkt .flaeche img { width: 100%; height: 100%; object-fit: cover; }
+.produkt h3 { font: 500 clamp(26px, 2.8vw, 36px)/1.1 var(--display); }
+.produkt .preis { font-weight: 600; letter-spacing: .02em; }
+/* Kontakt: Adresse als große Typografie */
+.kontakt { display: grid; gap: 40px; }
+.kontakt address { font: 400 clamp(26px, 3.4vw, 44px)/1.2 var(--display); font-style: normal; }
+.kontakt dl { display: grid; gap: 18px; }
+.kontakt dt { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--leise); }
+.kontakt dd a { font-size: clamp(20px, 1.6vw + 12px, 26px); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.fuss { padding: 40px 0 56px; border-top: 1px solid var(--linie); font-size: 14px; color: var(--leise); }
+.fuss .huelle { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+/* Ab Tablet: Raster mit Spannung statt alles mittig */
+@media (min-width: 820px) {
+  .kopf nav { display: flex; }
+  .buehne .huelle { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: end; }
+  .buehne .bild { margin-top: 0; }
+  .abschnitt .kopfzeile { grid-template-columns: 1fr 2fr; align-items: baseline; }
+  .liste li { grid-template-columns: 5em 1fr 1fr; align-items: baseline; }
+  .liste p { grid-column: 3; }
+  .produkte { grid-template-columns: repeat(3, 1fr); }
+  .produkt:nth-child(2) { margin-top: 72px; }
+  .kontakt { grid-template-columns: 1.2fr 1fr; align-items: end; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .einblenden { animation: hoch .8s cubic-bezier(.2,.7,.2,1) both; }
+  .einblenden { animation: hoch .9s cubic-bezier(.2,.7,.2,1) both; }
   .einblenden.zwei { animation-delay: .12s; } .einblenden.drei { animation-delay: .24s; }
-  @keyframes hoch { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes hoch { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 }
-
-/* Fotos */
-.buehne-bild.foto-bild { overflow: hidden; background: var(--gruen-hell); }
-.buehne-bild.foto-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.aussage .huelle.mit-bild { align-items: center; }
-.aussage .zitat-bild { width: 100%; max-height: 360px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--rund); display: block; }
-
-/* Verkaufspsychologie */
-.vertrauen { background: var(--gruen); color: var(--weiss); }
-.vertrauen ul { list-style: none; display: grid; gap: 14px; padding: 22px 0; }
-.vertrauen li { display: grid; gap: 2px; }
-.vertrauen strong { font: 600 17px/1.2 var(--text); }
-.vertrauen span { font-size: 14px; opacity: .92; }
-.sets { display: grid; gap: 20px; }
-.set { display: grid; gap: 12px; align-content: start; padding: 28px; border-radius: var(--rund); background: var(--creme); border: 2px solid var(--orange); text-decoration: none; color: var(--tinte); transition: transform .2s, box-shadow .2s; }
-.set:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(31,42,36,.1); color: var(--tinte); }
-.set h3 { font: 500 28px/1.1 var(--display); }
-.set p { color: var(--leise); }
-.set .schild { justify-self: start; }
-.set .weiter { font-weight: 600; color: var(--gruen); }
-.gruende { display: grid; gap: 28px; }
-.gruende h3 { font: 500 24px/1.2 var(--display); margin-bottom: 8px; }
-.gruende p { color: var(--leise); }
-.abschluss { background: var(--gruen-hell); text-align: center; }
-.abschluss .huelle { display: grid; gap: 20px; justify-items: center; }
-.abschluss p { max-width: 52ch; color: var(--leise); }
-.nutzen { margin-top: 18px; padding: 14px 18px; background: var(--creme); border-left: 4px solid var(--orange); border-radius: 8px; font-size: 15px; }
-.vorteile { list-style: none; display: grid; gap: 8px; margin: 4px 0 8px; font-size: 15px; }
-.vorteile li::before { content: "✓ "; color: var(--gruen); font-weight: 700; }
-.kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-@media (min-width: 720px) { .vertrauen ul { grid-template-columns: repeat(4, 1fr); } .sets, .gruende { grid-template-columns: repeat(3, 1fr); } .kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
-@media (min-width: 960px) { .kategorien { grid-template-columns: repeat(5, 1fr); } }
+/* Bühne für Läden und Shops (<section class="buehne laden">): das Angebot selbst als große Zeilen statt Bildfläche */
+.buehne .angebot { list-style: none; margin-top: 40px; border-top: 1px solid var(--linie); }
+.buehne .angebot li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--linie); font: 500 clamp(26px, 3.2vw, 42px)/1.1 var(--display); }
+.buehne .angebot li small { font: 600 15px/1 var(--text); color: var(--akzent); letter-spacing: .04em; white-space: nowrap; }
+/* Volle Bühne für Handwerk und Notdienste (<section class="buehne voll">): dunkles Band, Schlagzeile breit, Telefon groß */
+.buehne.voll { background: var(--tinte); color: var(--papier); }
+.buehne.voll .form { opacity: .35; }
+.buehne.voll h1 { max-width: 15ch; }
+.buehne.voll .unter { color: color-mix(in srgb, var(--papier) 72%, transparent); }
+.buehne.voll .knopf { background: var(--akzent); color: #fff; }
+.buehne.voll .knopf.leise { background: transparent; color: var(--papier); box-shadow: inset 0 0 0 1.5px var(--papier); }
+.buehne.voll .telefon { display: inline-block; margin-top: 36px; font: 500 clamp(34px, 6vw, 76px)/1 var(--display); color: var(--akzent-hell); text-decoration: none; letter-spacing: -.01em; }
+@media (min-width: 820px) {
+  .buehne .angebot { margin-top: 0; }
+  .buehne.voll .huelle { grid-template-columns: 1fr; }
+}
+/* Ohne Foto: gestaltete Fläche mit Monogramm statt leerem Kasten (Foto später einfach als <img> hinein) */
+.bild.monogramm { display: grid; place-items: center; position: relative; background: var(--tinte); color: var(--papier); }
+.bild.monogramm span { font: italic 400 clamp(160px, 22vw, 300px)/1 var(--display); color: var(--akzent-hell); }
+.bild.monogramm small { position: absolute; left: 22px; bottom: 18px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--papier) 70%, transparent); }
