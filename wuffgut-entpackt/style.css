@@ -190,3 +190,29 @@ h1.seite, .abschnitt h2 { font: 500 clamp(32px, 4.4vw, 56px)/1.05 var(--display)
 .buehne-bild.foto-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .aussage .huelle.mit-bild { align-items: center; }
 .aussage .zitat-bild { width: 100%; max-height: 360px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--rund); display: block; }
+
+/* Verkaufspsychologie */
+.vertrauen { background: var(--gruen); color: var(--weiss); }
+.vertrauen ul { list-style: none; display: grid; gap: 14px; padding: 22px 0; }
+.vertrauen li { display: grid; gap: 2px; }
+.vertrauen strong { font: 600 17px/1.2 var(--text); }
+.vertrauen span { font-size: 14px; opacity: .92; }
+.sets { display: grid; gap: 20px; }
+.set { display: grid; gap: 12px; align-content: start; padding: 28px; border-radius: var(--rund); background: var(--creme); border: 2px solid var(--orange); text-decoration: none; color: var(--tinte); transition: transform .2s, box-shadow .2s; }
+.set:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(31,42,36,.1); color: var(--tinte); }
+.set h3 { font: 500 28px/1.1 var(--display); }
+.set p { color: var(--leise); }
+.set .schild { justify-self: start; }
+.set .weiter { font-weight: 600; color: var(--gruen); }
+.gruende { display: grid; gap: 28px; }
+.gruende h3 { font: 500 24px/1.2 var(--display); margin-bottom: 8px; }
+.gruende p { color: var(--leise); }
+.abschluss { background: var(--gruen-hell); text-align: center; }
+.abschluss .huelle { display: grid; gap: 20px; justify-items: center; }
+.abschluss p { max-width: 52ch; color: var(--leise); }
+.nutzen { margin-top: 18px; padding: 14px 18px; background: var(--creme); border-left: 4px solid var(--orange); border-radius: 8px; font-size: 15px; }
+.vorteile { list-style: none; display: grid; gap: 8px; margin: 4px 0 8px; font-size: 15px; }
+.vorteile li::before { content: "✓ "; color: var(--gruen); font-weight: 700; }
+.kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+@media (min-width: 720px) { .vertrauen ul { grid-template-columns: repeat(4, 1fr); } .sets, .gruende { grid-template-columns: repeat(3, 1fr); } .kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
+@media (min-width: 960px) { .kategorien { grid-template-columns: repeat(5, 1fr); } }
