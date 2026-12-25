@@ -217,3 +217,14 @@ h1.seite, .abschnitt h2 { font: 500 clamp(32px, 4.4vw, 56px)/1.05 var(--display)
 .kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 @media (min-width: 720px) { .vertrauen ul { grid-template-columns: repeat(4, 1fr); } .sets, .gruende { grid-template-columns: repeat(3, 1fr); } .kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
 @media (min-width: 960px) { .kategorien { grid-template-columns: repeat(5, 1fr); } }
+
+/* Training: Unterkategorien */
+.unterkat-gruppe { margin-top: 40px; }
+.unterkat-gruppe h3 { font: 500 28px/1.2 var(--display); margin-bottom: 18px; color: var(--gruen); }
+.unterkategorien { display: grid; gap: 20px; }
+.unterkat { display: grid; gap: 10px; align-content: start; padding: 24px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); }
+.unterkat h4 { font: 600 20px/1.3 var(--text); }
+.unterkat p { color: var(--leise); }
+.unterkat .schild { justify-self: start; margin-top: 4px; }
+@media (min-width: 700px) { .unterkategorien { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .unterkategorien { grid-template-columns: repeat(3, 1fr); } }
