@@ -312,3 +312,8 @@ html, body { overflow-x: clip; }
 .knopf:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .knopf.gold:hover { background: #8d7548; color: var(--weiss); }
 .knopf.leise:hover { background: var(--gruen); color: var(--weiss); }
+
+/* Kopfzeile: Menü auf eigener Zeile, bis Platz für alles ist; umbrechen statt wischen */
+.hauptmenue { overflow-x: visible; flex-wrap: wrap; order: 3; width: 100%; gap: 4px 18px; }
+@media (min-width: 1240px) { .hauptmenue { order: 0; width: auto; flex-wrap: nowrap; } }
+@media (max-width: 600px) { .hauptmenue { font-size: 14px; gap: 2px 14px; } .kopf .huelle { gap: 8px 12px; } .marke { font-size: 22px; } .korb-link { padding: 6px 12px; font-size: 14px; } }
