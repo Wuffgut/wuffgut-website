@@ -317,3 +317,8 @@ html, body { overflow-x: clip; }
 .hauptmenue { overflow-x: visible; flex-wrap: wrap; order: 3; width: 100%; gap: 4px 18px; }
 @media (min-width: 1240px) { .hauptmenue { order: 0; width: auto; flex-wrap: nowrap; } }
 @media (max-width: 600px) { .hauptmenue { font-size: 14px; gap: 2px 14px; } .kopf .huelle { gap: 8px 12px; } .marke { font-size: 22px; } .korb-link { padding: 6px 12px; font-size: 14px; } }
+
+/* Hero-Überschrift: "Fürs echte Leben." bleibt in einer Zeile */
+.buehne h1 { font-size: clamp(32px, 5vw, 72px); max-width: none; text-wrap: balance; }
+.buehne h1 em { display: block; white-space: nowrap; }
+@media (max-width: 400px) { .buehne h1 { font-size: 30px; } }
