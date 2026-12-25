@@ -228,3 +228,62 @@ h1.seite, .abschnitt h2 { font: 500 clamp(32px, 4.4vw, 56px)/1.05 var(--display)
 .unterkat .schild { justify-self: start; margin-top: 4px; }
 @media (min-width: 700px) { .unterkategorien { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .unterkategorien { grid-template-columns: repeat(3, 1fr); } }
+
+/* ===== Wuffgut Farbkonzept: Cream, Deep Forest Green, Warm Gold. Nie reines Schwarz, keine Verläufe. ===== */
+:root {
+  --weiss: #FFFFFF; --creme: #F5F0E6; --gruen: #1A3C2A; --gruen-mittel: #2F6B4A; --gruen-hell: #E7EEE4;
+  --orange: #A68B5B; --orange-dunkel: #7A6238; --gold: #A68B5B; --gold-hell: #CDB88C;
+  --tinte: #1F2E25; --leise: #4C5C52; --linie: rgba(26,60,42,.14);
+}
+body { background: var(--creme); color: var(--tinte); line-height: 1.7; }
+h1, h2, h3, .buehne h1 { color: var(--gruen); }
+a:hover { color: var(--gruen-mittel); }
+
+.band { background: var(--gruen); color: var(--creme); }
+.kopf { background: var(--gruen); border-bottom: 0; backdrop-filter: none; }
+.kopf .marke { color: var(--creme); }
+.hauptmenue a { color: var(--creme); }
+.hauptmenue a:hover, .hauptmenue a[aria-current="page"] { color: var(--gold-hell); border-bottom-color: var(--gold); }
+.korb-link { color: var(--creme); border-color: var(--creme); }
+.korb-link:hover { background: var(--creme); color: var(--gruen); }
+
+.knopf { background: var(--gruen); color: var(--weiss); border-radius: 12px; }
+.knopf:hover { background: var(--gruen-mittel); color: var(--weiss); box-shadow: 0 6px 16px rgba(26,60,42,.22); }
+.knopf.leise { background: transparent; color: var(--gruen); box-shadow: inset 0 0 0 1.5px var(--gruen); }
+.knopf.leise:hover { background: var(--gruen); color: var(--weiss); }
+.knopf.gold { background: var(--gold); color: var(--weiss); }
+.knopf.gold:hover { background: var(--orange-dunkel); color: var(--weiss); }
+.schild { background: var(--gold-hell); color: var(--gruen); }
+
+.buehne, .abschnitt.creme { background: var(--creme); }
+.buehne h1 em, .abschnitt h2 em { color: var(--gruen-mittel); }
+.dachzeile, .nummer { color: var(--orange-dunkel); }
+
+.kategorie, .unterkat, .kanal { background: var(--weiss); border: 1px solid var(--linie); box-shadow: 0 2px 10px rgba(26,60,42,.05); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.kategorie:hover, .unterkat:hover, .set:hover { border-color: var(--gold); box-shadow: 0 12px 28px rgba(26,60,42,.12); }
+.kategorie h3, .unterkat h4, .kanal h3, .set h3, .unterkat-gruppe h3 { color: var(--gruen); }
+.preis { color: var(--orange-dunkel); font-weight: 700; }
+.set { background: var(--weiss); border-color: var(--gold); }
+.nutzen, .platzhalter, .platzhalter-box { background: var(--creme); border-color: var(--gold); }
+
+.aussage, .vertrauen { background: var(--gruen); color: var(--creme); }
+.aussage blockquote { color: var(--creme); }
+.aussage blockquote::before { background: var(--gold); }
+.aussage a.knopf { background: var(--gold); color: var(--weiss); }
+.aussage a.knopf:hover { background: var(--creme); color: var(--gruen); }
+.korb-summe { background: var(--weiss); }
+
+.fuss { background: var(--gruen); color: var(--creme); border-top: 0; }
+.fuss a { color: var(--creme); }
+.fuss a:hover { color: var(--gold-hell); }
+.fuss h2 { color: var(--gold-hell); }
+.fuss .unten { color: var(--gold-hell); border-top-color: rgba(245,240,230,.2); }
+.fuss .tagline { font: 600 13px/1.4 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-hell); margin-top: 10px; }
+
+/* Hero: großes rundes Logo, Tannen-Silhouette am unteren Rand */
+.buehne { position: relative; overflow: hidden; padding-bottom: clamp(120px, 16vw, 220px); }
+.buehne .huelle { position: relative; z-index: 1; }
+.buehne::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 14vw, 190px); background: url("bilder/tannen.svg") repeat-x center bottom / auto 100%; opacity: .16; pointer-events: none; }
+.buehne-bild.logo-bild { background: none; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold), 0 0 0 10px var(--creme), 0 0 0 11px var(--gold); max-width: 420px; }
+.buehne-bild.logo-bild img { width: 100%; height: 100%; border-radius: 50%; }
+.buehne .unter { color: var(--leise); }
