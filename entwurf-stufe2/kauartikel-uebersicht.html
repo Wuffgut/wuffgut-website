@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ENTWURF Kauartikel-Übersicht · Wuffgut</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="bewertung.css">
+</head>
+<body>
+<p class="beispiel-band">ENTWURF mit Beispieldaten – nicht live, keine echten Produkte oder Bewertungen.</p>
+<main>
+<section class="abschnitt"><div class="huelle">
+  <div class="kopfzeile"><span class="nummer">Kauspaß</span><h2>Den passenden <em>Kauartikel</em> finden</h2>
+  <p>Filtere nach der Größe deines Hundes und wie lange und wie hart gekaut werden soll. Die Kästchen zeigen auf einen Blick, was den Artikel ausmacht.</p></div>
+
+  <form class="filter" id="filter" aria-label="Kauartikel filtern">
+    <fieldset><legend>Hundegröße</legend>
+      <label><input type="radio" name="groesse" value="" checked><span>Alle</span></label>
+      <label><input type="radio" name="groesse" value="klein"><span>Klein</span></label>
+      <label><input type="radio" name="groesse" value="mittel"><span>Mittel</span></label>
+      <label><input type="radio" name="groesse" value="gross"><span>Groß &amp; schwer</span></label>
+    </fieldset>
+    <fieldset><legend>Kaudauer</legend>
+      <label><input type="radio" name="dauer" value="" checked><span>Egal</span></label>
+      <label><input type="radio" name="dauer" value="kurz"><span>Eher kurz</span></label>
+      <label><input type="radio" name="dauer" value="lang"><span>Eher lang</span></label>
+    </fieldset>
+    <fieldset><legend>Härtegrad</legend>
+      <label><input type="radio" name="haerte" value="" checked><span>Egal</span></label>
+      <label><input type="radio" name="haerte" value="weich"><span>Eher weich</span></label>
+      <label><input type="radio" name="haerte" value="hart"><span>Eher hart</span></label>
+    </fieldset>
+    <p class="filter-zaehler" id="zaehler" aria-live="polite"></p>
+  </form>
+
+  <div class="raster" id="liste"></div>
+
+  <div class="platzhalter-box" style="margin-top:36px">
+    <h3 style="font:500 24px/1.2 var(--display)">Was bedeuten die Kästchen?</h3>
+    <ul class="vorteile" style="margin-top:12px">
+      <li><strong>Kaudauer:</strong> Wie lange ein Hund erfahrungsgemäß beschäftigt ist. Mehr Kästchen = länger.</li>
+      <li><strong>Härtegrad:</strong> Wie fest das Material ist. Mehr Kästchen = härter. Die Härte sollte zur Größe und Kraft deines Hundes passen.</li>
+      <li><strong>Zahnreinigende Wirkung:</strong> Wie stark das Kauen durch Reibung beim Sauberhalten der Zähne hilft. Das ersetzt keine Zahnpflege.</li>
+    </ul>
+    <p style="margin-top:12px;color:var(--leise)">Die Einstufung ist unsere eigene Einschätzung (<span class="platzhalter">Maltes Testweise folgt</span>). Lass deinen Hund beim Kauen nicht allein und nimm Reste weg, wenn sie zu klein werden.</p>
+  </div>
+</div></section>
+</main>
+<script>
+/* Beispieldaten - gleiche Struktur wie kauartikel-daten.json */
+var ARTIKEL = [
+  { id: "beispiel-a", name: "Beispiel-Kauartikel A", kaudauer: 2, haerte: 2, zahn: 3, groessen: ["klein","mittel"] },
+  { id: "beispiel-b", name: "Beispiel-Kauartikel B", kaudauer: 4, haerte: 4, zahn: 4, groessen: ["mittel","gross"] },
+  { id: "beispiel-c", name: "Beispiel-Kauartikel C", kaudauer: 5, haerte: 5, zahn: 5, groessen: ["gross"] }
+];
+var ZEILEN = [["kaudauer","Kaudauer"],["haerte","Härtegrad"],["zahn","Zahnreinigung"]];
+function kaestchen(n){ var s=""; for(var i=1;i<=5;i++){ s+='<i class="'+(i<=n?'voll':'')+'"></i>'; } return '<span class="kaestchen" aria-hidden="true">'+s+'</span>'; }
+function karte(a){
+  var z = ZEILEN.map(function(r){ var w=a[r[0]];
+    return '<div class="skala-zeile"><span class="skala-name">'+r[1]+'</span>'+kaestchen(w)+'<span class="skala-zahl">'+w+' von 5</span></div>'; }).join("");
+  return '<a class="produkt" href="kauartikel-produkt-vorlage.html" data-id="'+a.id+'"><div class="foto" role="img" aria-label="Platzhalter für Produktfoto"><span class="schild">Beispiel</span><span class="hinweis">Foto folgt</span></div>'
+   + '<span class="kat">Kauspaß · für '+a.groessen.join(", ")+'</span><h3>'+a.name+'</h3><div class="bewertung kompakt">'+z+'</div></a>';
+}
+function wert(name){ var e=document.querySelector('input[name="'+name+'"]:checked'); return e?e.value:""; }
+function zeigen(){
+  var g=wert("groesse"), d=wert("dauer"), h=wert("haerte"), n=0;
+  var teile = ARTIKEL.filter(function(a){
+    if(g && a.groessen.indexOf(g)<0) return false;
+    if(d==="kurz" && a.kaudauer>3) return false; if(d==="lang" && a.kaudauer<3) return false;
+    if(h==="weich" && a.haerte>3) return false; if(h==="hart" && a.haerte<3) return false;
+    return true; });
+  document.getElementById("liste").innerHTML = teile.map(karte).join("") || '<p>Dazu haben wir gerade nichts. Ändere einen Filter.</p>';
+  document.getElementById("zaehler").textContent = teile.length+" von "+ARTIKEL.length+" Artikeln";
+}
+document.getElementById("filter").addEventListener("change", zeigen); zeigen();
+</script>
+</body>
+</html>

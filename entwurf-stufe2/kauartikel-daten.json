@@ -1,0 +1,18 @@
+{
+  "_hinweis": "BEISPIELDATEN. Keine echten Produkte, keine echten Bewertungen. Malte ersetzt sie nach eigenen Tests/Herstellerangaben.",
+  "skala": {
+    "kaudauer":  { "name": "Kaudauer (ca.)", "stufen": ["sehr kurz (Minuten)", "kurz", "mittel", "lang", "sehr lang (Stunden)"] },
+    "haerte":    { "name": "Härtegrad", "stufen": ["sehr weich", "weich", "mittel", "hart", "sehr hart"] },
+    "zahn":      { "name": "Zahnreinigende Wirkung", "stufen": ["kaum", "gering", "mittel", "gut", "sehr gut"] }
+  },
+  "hundegroessen": {
+    "klein":  "kleine Hunde (bis ca. 10 kg) - Grenzen mit Malte klären",
+    "mittel": "mittlere Hunde (ca. 10-25 kg) - Grenzen mit Malte klären",
+    "gross":  "große, schwere Hunde (ab ca. 25 kg) - Grenzen mit Malte klären"
+  },
+  "artikel": [
+    { "id": "beispiel-a", "name": "Beispiel-Kauartikel A", "material": "Beispiel", "kaudauer": 2, "haerte": 2, "zahn": 3, "groessen": ["klein", "mittel"], "aufsicht": "Nur unter Aufsicht kauen lassen." },
+    { "id": "beispiel-b", "name": "Beispiel-Kauartikel B", "material": "Beispiel", "kaudauer": 4, "haerte": 4, "zahn": 4, "groessen": ["mittel", "gross"], "aufsicht": "Nur unter Aufsicht kauen lassen; Härte zur Hundegröße passend wählen." },
+    { "id": "beispiel-c", "name": "Beispiel-Kauartikel C", "material": "Beispiel", "kaudauer": 5, "haerte": 5, "zahn": 5, "groessen": ["gross"], "aufsicht": "Nur für große, kräftige Hunde unter Aufsicht." }
+  ]
+}
