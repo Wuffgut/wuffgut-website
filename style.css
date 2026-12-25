@@ -295,3 +295,20 @@ html, body { overflow-x: clip; }
 @media (min-width: 1240px) { .kategorien { grid-template-columns: repeat(5, 1fr); } .kategorien > * { grid-column: auto !important; } }
 .kategorie { min-width: 0; }
 .kopf .huelle { flex-wrap: wrap; }
+
+/* Feinschliff: Icons, Platzhalter, Tannen, Foto, Hover */
+.kategorie .symbol svg { width: 36px; height: 36px; }
+.kategorie:hover .symbol { background: var(--gold); color: var(--weiss); }
+.kategorie .symbol { transition: background .2s, color .2s; }
+.foto, .produkt .foto { background: #EFE7D4 !important; background-image: url("bilder/logo-64.png") !important; background-repeat: no-repeat !important; background-position: calc(100% - 14px) calc(100% - 14px) !important; background-size: 36px !important; }
+.foto svg { color: var(--gruen); opacity: .4; }
+.buehne::after { opacity: .3; }
+.gruende .grund-symbol { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gruen-hell); color: var(--gruen); margin-bottom: 14px; }
+.gruende .grund-symbol svg { width: 30px; height: 30px; }
+.aussage .zitat-bild { filter: saturate(.55) sepia(.25) contrast(.95); }
+.knopf, .knopf.leise { transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
+.knopf:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(26,60,42,.28); }
+.knopf:active { transform: translateY(0); box-shadow: none; }
+.knopf:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.knopf.gold:hover { background: #8d7548; color: var(--weiss); }
+.knopf.leise:hover { background: var(--gruen); color: var(--weiss); }
