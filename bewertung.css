@@ -1,4 +1,4 @@
-/* Wuffgut Kauartikel-Bewertung (Entwurf, nicht verlinkt). Nutzt die Variablen aus ../style.css.
+/* Wuffgut Kauartikel-Bewertung (Entwurf, nicht verlinkt). Nutzt die Variablen aus style.css.
    Aufbau: <div class="bewertung"> mit je Zeile <div class="skala-zeile"> (Name + 5 Kästchen + Text "3 von 5"). */
 .bewertung { display: grid; gap: 12px; padding: 18px 20px; background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--rund); }
 .bewertung h3, .bewertung .bewertung-titel { font: 600 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--orange-dunkel); }
