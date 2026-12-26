@@ -1,68 +1,76 @@
-/* Wuffgut – Shop-Gerüst. Aufgebaut auf dem Grundgerüst aus dem Paket Website (james_website bauen), erweitert um Shop-Seiten.
-   Keine Schriften, Skripte oder Bilder aus dem Netz. Farben nur über die Variablen unten.
-   Kontraste (nachgerechnet, WCAG-Formel):
-   Waldgrün #2E5E4E auf Weiß 7,4:1 · auf Creme #FFFBF0 7,2:1 · Weiß auf Waldgrün 7,4:1
-   Text #1F2A24 auf Weiß 14,8:1 · auf Creme 14,3:1 · auf Orange #E8833A 5,5:1
-   Leise #5A6660 auf Weiß 6,0:1 · auf Creme 5,8:1 · auf Hellgrün #E6EFE9 5,1:1
-   Orange dunkel #B5541C auf Weiß 4,9:1 · auf Creme 4,8:1 · Weiß auf #B5541C 4,9:1
-   Orange hell #E8833A auf Weiß nur 2,7:1 → nur für Flächen, Linien und Schilder mit dunkler Schrift */
+/* Wuffgut – Shop-Gerüst. Farbkonzept: Cream, Deep Forest Green, Warm Gold. Nie reines Schwarz, keine Verläufe.
+   Schriften (Cormorant Garamond, DM Sans) kommen aus schriften.css, selbst gehostet im Ordner fonts/.
+   Keine Skripte oder Bilder aus dem Netz. Farben nur über die Variablen unten.
+   Hinweis: --orange und --orange-dunkel heißen noch so, sind aber Gold (alte Namen, von bewertung.css benutzt).
+   Gold #A68B5B ist für Flächen, Linien und Schilder; als Schriftfarbe nur das dunkle Gold #7A6238. */
 :root {
-  --weiss: #FFFFFF; --creme: #FFFBF0; --gruen: #2E5E4E; --gruen-hell: #E6EFE9;
-  --orange: #E8833A; --orange-dunkel: #B5541C;
-  --tinte: #1F2A24; --leise: #5A6660; --linie: rgba(31,42,36,.12);
-  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --text: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --weiss: #FFFFFF; --creme: #F5F0E6; --gruen: #1A3C2A; --gruen-mittel: #2F6B4A; --gruen-hell: #E7EEE4;
+  --orange: #A68B5B; --orange-dunkel: #7A6238; --gold: #A68B5B; --gold-hell: #CDB88C; --gold-dunkel: #7A6238;
+  --tinte: #1F2E25; --leise: #4C5C52; --linie: rgba(26,60,42,.14);
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --text: "DM Sans", "Segoe UI", Arial, sans-serif;
   --breit: 1160px; --rand: clamp(20px, 5vw, 56px); --rund: 18px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { background: var(--weiss); color: var(--tinte); font: 400 clamp(16px, .6vw + 13px, 18px)/1.65 var(--text); }
+html, body { overflow-x: clip; }
+body { background: var(--creme); color: var(--tinte); font: 400 clamp(16px, .6vw + 13px, 18px)/1.7 var(--text); }
+h1, h2, h3, .buehne h1 { color: var(--gruen); }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: var(--gruen); text-underline-offset: 4px; }
-a:hover { color: var(--orange-dunkel); }
+a:hover { color: var(--gruen-mittel); }
 :focus-visible { outline: 3px solid var(--orange-dunkel); outline-offset: 3px; }
 .huelle { width: min(100% - 2 * var(--rand), var(--breit)); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Hinweisband: Vorschau */
-.band { background: var(--gruen); color: var(--weiss); font-size: 14px; text-align: center; padding: 8px 16px; }
+.band { background: var(--gruen); color: var(--creme); font-size: 14px; text-align: center; padding: 8px 16px; }
 
 /* Kopf mit Shop-Navigation */
-.kopf { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linie); }
+.kopf { position: sticky; top: 0; z-index: 5; background: var(--gruen); border-bottom: 0; }
 .kopf .huelle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 14px 0; }
 .marke { display: inline-flex; align-items: center; gap: 10px; font: 600 26px/1 var(--display); color: var(--gruen); text-decoration: none; letter-spacing: -.01em; }
+.kopf .marke { color: var(--creme); }
 .marke svg { width: 30px; height: 30px; }
 .marke img { width: 44px; height: 44px; border-radius: 50%; display: block; }
-.hauptmenue { order: 3; width: 100%; display: flex; gap: 6px 22px; overflow-x: auto; font-size: 15px; padding-bottom: 2px; }
-.hauptmenue a { color: var(--tinte); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 2px solid transparent; }
-.hauptmenue a:hover, .hauptmenue a[aria-current="page"] { color: var(--gruen); border-bottom-color: var(--orange); }
-.korb-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--gruen); text-decoration: none; border: 1.5px solid var(--gruen); border-radius: 999px; padding: 8px 16px; }
-.korb-link:hover { background: var(--gruen); color: var(--weiss); }
+/* Menü auf eigener Zeile, bis Platz für alles ist; umbrechen statt wischen */
+.hauptmenue { order: 3; width: 100%; display: flex; flex-wrap: wrap; gap: 4px 18px; overflow-x: visible; font-size: 15px; padding-bottom: 2px; }
+.hauptmenue a { color: var(--creme); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 2px solid transparent; }
+.hauptmenue a:hover, .hauptmenue a[aria-current="page"] { color: var(--gold-hell); border-bottom-color: var(--gold); }
+.korb-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--creme); text-decoration: none; border: 1.5px solid var(--creme); border-radius: 999px; padding: 8px 16px; }
+.korb-link:hover { background: var(--creme); color: var(--gruen); }
 .korb-link svg { width: 18px; height: 18px; }
 
 /* Knöpfe */
-.knopf { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; background: var(--gruen); color: var(--weiss); text-decoration: none; font: 600 16px/1.2 var(--text); border: 0; border-radius: 999px; cursor: pointer; transition: transform .2s, background .2s; }
-.knopf:hover { background: var(--orange-dunkel); color: var(--weiss); transform: translateY(-1px); }
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; background: var(--gruen); color: var(--weiss); text-decoration: none; font: 600 16px/1.2 var(--text); border: 0; border-radius: 12px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
+.knopf[aria-disabled="true"], .knopf:disabled { background: var(--gruen-hell); color: var(--leise); cursor: not-allowed; transform: none; box-shadow: none; }
+.knopf:hover { background: var(--gruen-mittel); color: var(--weiss); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(26,60,42,.28); }
+.knopf:active { transform: translateY(0); box-shadow: none; }
+.knopf:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .knopf.leise { background: transparent; color: var(--gruen); box-shadow: inset 0 0 0 1.5px var(--gruen); }
 .knopf.leise:hover { background: var(--gruen); color: var(--weiss); }
-.knopf[aria-disabled="true"], .knopf:disabled { background: var(--gruen-hell); color: var(--leise); cursor: not-allowed; transform: none; box-shadow: none; }
+.knopf.gold { background: var(--gold); color: var(--weiss); }
+.knopf.gold:hover { background: #8d7548; color: var(--weiss); }
 
 /* Platzhalter deutlich markieren */
 .platzhalter { display: inline-block; background: var(--creme); border: 1.5px dashed var(--orange); border-radius: 8px; padding: 2px 10px; color: var(--tinte); font-size: .92em; }
 .platzhalter-box { background: var(--creme); border: 2px dashed var(--orange); border-radius: var(--rund); padding: clamp(20px, 3vw, 32px); }
-.schild { display: inline-block; background: var(--orange); color: var(--tinte); font: 700 12px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+.schild { display: inline-block; background: var(--gold-hell); color: var(--gruen); font: 700 12px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
 
-/* Bühne */
-.buehne { padding: clamp(56px, 9vw, 128px) 0 clamp(48px, 7vw, 96px); background: var(--creme); }
-.buehne .huelle { display: grid; gap: 40px; align-items: center; }
+/* Bühne: großes rundes Logo, Tannen-Silhouette am unteren Rand */
+.buehne { position: relative; overflow: hidden; padding: clamp(56px, 9vw, 128px) 0 clamp(120px, 16vw, 220px); background: var(--creme); }
+.buehne::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 14vw, 190px); background: url("bilder/tannen.svg") repeat-x center bottom / auto 100%; opacity: .3; pointer-events: none; }
+.buehne .huelle { position: relative; z-index: 1; display: grid; gap: 40px; align-items: center; }
 .dachzeile { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--orange-dunkel); font-weight: 700; margin-bottom: 18px; }
-.buehne h1 { font: 500 clamp(42px, 7.5vw, 96px)/1 var(--display); letter-spacing: -.025em; color: var(--tinte); max-width: 13ch; }
-.buehne h1 em { font-style: italic; color: var(--gruen); }
+.buehne h1 { font: 500 clamp(32px, 5vw, 72px)/1 var(--display); letter-spacing: -.025em; color: var(--gruen); max-width: none; text-wrap: balance; }
+.buehne h1 em { font-style: italic; color: var(--gruen-mittel); display: block; white-space: nowrap; }
 .buehne .unter { max-width: 38ch; margin-top: 24px; font-size: clamp(18px, 1.2vw + 12px, 22px); color: var(--leise); }
 .aufrufe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .buehne-bild { aspect-ratio: 1; border-radius: 50%; background: var(--gruen-hell); display: grid; place-items: center; position: relative; max-width: 460px; width: 100%; justify-self: center; }
 .buehne-bild svg { width: 46%; color: var(--gruen); }
 .buehne-bild .schild { position: absolute; bottom: 12%; }
+.buehne-bild.logo-bild { background: none; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold), 0 0 0 10px var(--creme), 0 0 0 11px var(--gold); max-width: 420px; }
+.buehne-bild.logo-bild img { width: 100%; height: 100%; border-radius: 50%; }
 
 /* Abschnitte */
 .abschnitt { padding: clamp(64px, 8vw, 120px) 0; }
@@ -70,35 +78,37 @@ a:hover { color: var(--orange-dunkel); }
 .kopfzeile { display: grid; gap: 10px; margin-bottom: clamp(32px, 4vw, 56px); max-width: 60ch; }
 .nummer { font: 700 13px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--orange-dunkel); }
 h1.seite, .abschnitt h2 { font: 500 clamp(32px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.02em; }
-.abschnitt h2 em { font-style: italic; color: var(--gruen); }
+.abschnitt h2 em { font-style: italic; color: var(--gruen-mittel); }
 .kopfzeile p { color: var(--leise); font-size: 1.08em; }
 .text { max-width: 62ch; }
 .text p + p, .text p + h3, .text ul + p { margin-top: 1em; }
 .text h3 { font: 500 26px/1.2 var(--display); margin-top: 1.6em; }
 .text ul { margin: .8em 0 0 1.2em; }
 
-/* Kategorien */
-.kategorien { display: grid; gap: 20px; }
-.kategorie { display: grid; gap: 14px; padding: 28px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); text-decoration: none; color: var(--tinte); transition: transform .2s, box-shadow .2s; }
-.kategorie:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(31,42,36,.08); color: var(--tinte); }
-.kategorie .symbol { width: 64px; height: 64px; border-radius: 50%; background: var(--gruen-hell); display: grid; place-items: center; color: var(--gruen); }
-.kategorie .symbol svg { width: 32px; }
-.kategorie h3 { font: 500 28px/1.1 var(--display); }
+/* Kategorien (Spalten weiter unten, bei den Breakpoints) */
+.kategorien { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.kategorie { display: grid; gap: 14px; padding: 28px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); box-shadow: 0 2px 10px rgba(26,60,42,.05); text-decoration: none; color: var(--tinte); transition: border-color .2s, box-shadow .2s, transform .2s; min-width: 0; }
+.kategorie:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 12px 28px rgba(26,60,42,.12); color: var(--tinte); }
+.kategorie .symbol { width: 64px; height: 64px; border-radius: 50%; background: var(--gruen-hell); display: grid; place-items: center; color: var(--gruen); transition: background .2s, color .2s; }
+.kategorie:hover .symbol { background: var(--gold); color: var(--weiss); }
+.kategorie .symbol svg { width: 36px; height: 36px; }
+.kategorie h3 { font: 500 28px/1.1 var(--display); color: var(--gruen); }
 .kategorie p { color: var(--leise); }
 .kategorie .weiter { font-weight: 600; color: var(--gruen); }
 
-/* Produktkarten */
+/* Produktkarten (Platzhalter-Foto: Creme-Fläche mit kleinem Logo) */
 .raster { display: grid; gap: 28px; }
 .produkt { display: grid; gap: 12px; align-content: start; text-decoration: none; color: var(--tinte); }
 .produkt:hover { color: var(--tinte); }
 .produkt:hover .foto { box-shadow: 0 14px 30px rgba(31,42,36,.08); }
-.foto { aspect-ratio: 1; border-radius: var(--rund); background: var(--gruen-hell); display: grid; place-items: center; position: relative; transition: box-shadow .2s; }
-.foto svg { width: 34%; color: var(--gruen); opacity: .55; }
+.foto { aspect-ratio: 1; border-radius: var(--rund); display: grid; place-items: center; position: relative; transition: box-shadow .2s;
+  background: #EFE7D4 url("bilder/logo-64.png") no-repeat calc(100% - 14px) calc(100% - 14px) / 36px !important; }
+.foto svg { width: 34%; color: var(--gruen); opacity: .4; }
 .foto .schild { position: absolute; top: 14px; left: 14px; }
 .foto .hinweis { position: absolute; bottom: 14px; font-size: 13px; color: var(--leise); }
 .produkt h3 { font: 600 19px/1.3 var(--text); }
 .produkt .kat { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--leise); }
-.preis { font-weight: 600; color: var(--gruen); }
+.preis { font-weight: 600; color: var(--orange-dunkel); }
 
 /* Produktseite */
 .brotkrumen { font-size: 14px; color: var(--leise); padding: 20px 0 0; }
@@ -119,16 +129,16 @@ h1.seite, .abschnitt h2 { font: 500 clamp(32px, 4.4vw, 56px)/1.05 var(--display)
 .korb-tabelle { width: 100%; border-collapse: collapse; font-size: 15px; }
 .korb-tabelle th { text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--leise); padding: 10px 8px; border-bottom: 1px solid var(--linie); }
 .korb-tabelle td { padding: 18px 8px; border-bottom: 1px solid var(--linie); vertical-align: middle; }
-.korb-summe { background: var(--creme); border-radius: var(--rund); padding: 28px; display: grid; gap: 12px; align-content: start; }
+.korb-summe { background: var(--weiss); border-radius: var(--rund); padding: 28px; display: grid; gap: 12px; align-content: start; }
 .korb-summe div { display: flex; justify-content: space-between; gap: 12px; }
 .korb-summe .gesamt { font-weight: 700; border-top: 1px solid var(--linie); padding-top: 12px; }
 
 /* Über-uns-Teaser, Aussage */
-.aussage { background: var(--gruen); color: var(--weiss); }
+.aussage, .vertrauen { background: var(--gruen); color: var(--creme); }
 .aussage .huelle { display: grid; gap: 28px; }
 .aussage blockquote { font: 400 clamp(28px, 3.8vw, 48px)/1.2 var(--display); letter-spacing: -.01em; max-width: 24ch; }
 .aussage blockquote::before { content: ""; display: block; width: 56px; height: 4px; background: var(--orange); margin-bottom: 26px; border-radius: 2px; }
-.aussage a.knopf { background: var(--weiss); color: var(--gruen); }
+.aussage a.knopf { background: var(--gold); color: var(--weiss); }
 .aussage a.knopf:hover { background: var(--creme); color: var(--gruen); }
 
 /* Newsletter */
@@ -151,174 +161,85 @@ h1.seite, .abschnitt h2 { font: 500 clamp(32px, 4.4vw, 56px)/1.05 var(--display)
 
 /* Kontaktkarten */
 .kanaele { display: grid; gap: 20px; }
-.kanal { padding: 28px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); display: grid; gap: 10px; align-content: start; }
-.kanal h3 { font: 500 26px/1.15 var(--display); }
+.kanal { padding: 28px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); box-shadow: 0 2px 10px rgba(26,60,42,.05); transition: border-color .2s, box-shadow .2s, transform .2s; display: grid; gap: 10px; align-content: start; }
+.kanal h3 { font: 500 26px/1.15 var(--display); color: var(--gruen); }
 .kanal p { color: var(--leise); }
 
 /* Fuß */
-.fuss { background: var(--creme); padding: 64px 0 40px; font-size: 15px; border-top: 1px solid var(--linie); }
+.fuss { background: var(--gruen); color: var(--creme); padding: 64px 0 40px; font-size: 15px; border-top: 0; }
 .fuss .spalten { display: grid; gap: 32px; }
-.fuss h2 { font: 700 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--orange-dunkel); margin-bottom: 14px; }
+.fuss h2 { font: 700 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hell); margin-bottom: 14px; }
 .fuss ul { list-style: none; display: grid; gap: 8px; }
-.fuss a { color: var(--tinte); text-decoration: none; }
-.fuss a:hover { color: var(--gruen); text-decoration: underline; }
-.fuss .unten { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--linie); color: var(--leise); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-
-@media (min-width: 720px) {
-  .kategorien { grid-template-columns: repeat(2, 1fr); }
-  .raster { grid-template-columns: repeat(2, 1fr); }
-  .kanaele { grid-template-columns: repeat(3, 1fr); }
-  .fuss .spalten { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
-}
-@media (min-width: 960px) {
-  .hauptmenue { order: 0; width: auto; }
-  .buehne .huelle { grid-template-columns: 1.3fr .7fr; }
-  .kategorien { grid-template-columns: repeat(4, 1fr); }
-  .raster { grid-template-columns: repeat(3, 1fr); }
-  .produktseite { grid-template-columns: 1fr 1fr; align-items: start; }
-  .korb { grid-template-columns: 1.6fr 1fr; align-items: start; }
-  .aussage .huelle { grid-template-columns: 1.4fr .6fr; align-items: end; }
-  .newsletter { grid-template-columns: 1fr 1fr; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .einblenden { animation: hoch .8s cubic-bezier(.2,.7,.2,1) both; }
-  .einblenden.zwei { animation-delay: .12s; } .einblenden.drei { animation-delay: .24s; }
-  @keyframes hoch { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-}
+.fuss a { color: var(--creme); text-decoration: none; }
+.fuss a:hover { color: var(--gold-hell); text-decoration: underline; }
+.fuss .unten { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(245,240,230,.2); color: var(--gold-hell); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.fuss .tagline { font: 600 13px/1.4 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-hell); margin-top: 10px; }
 
 /* Fotos */
 .buehne-bild.foto-bild { overflow: hidden; background: var(--gruen-hell); }
 .buehne-bild.foto-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .aussage .huelle.mit-bild { align-items: center; }
-.aussage .zitat-bild { width: 100%; max-height: 360px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--rund); display: block; }
+.aussage .zitat-bild { width: 100%; max-height: 360px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--rund); display: block; filter: saturate(.55) sepia(.25) contrast(.95); }
 
 /* Verkaufspsychologie */
-.vertrauen { background: var(--gruen); color: var(--weiss); }
 .vertrauen ul { list-style: none; display: grid; gap: 14px; padding: 22px 0; }
 .vertrauen li { display: grid; gap: 2px; }
 .vertrauen strong { font: 600 17px/1.2 var(--text); }
 .vertrauen span { font-size: 14px; opacity: .92; }
 .sets { display: grid; gap: 20px; }
-.set { display: grid; gap: 12px; align-content: start; padding: 28px; border-radius: var(--rund); background: var(--creme); border: 2px solid var(--orange); text-decoration: none; color: var(--tinte); transition: transform .2s, box-shadow .2s; }
-.set:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(31,42,36,.1); color: var(--tinte); }
-.set h3 { font: 500 28px/1.1 var(--display); }
+.set { display: grid; gap: 12px; align-content: start; padding: 28px; border-radius: var(--rund); background: var(--weiss); border: 2px solid var(--gold); text-decoration: none; color: var(--tinte); transition: transform .2s, box-shadow .2s; }
+.set:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 12px 28px rgba(26,60,42,.12); color: var(--tinte); }
+.set h3 { font: 500 28px/1.1 var(--display); color: var(--gruen); }
 .set p { color: var(--leise); }
 .set .schild { justify-self: start; }
 .set .weiter { font-weight: 600; color: var(--gruen); }
 .gruende { display: grid; gap: 28px; }
 .gruende h3 { font: 500 24px/1.2 var(--display); margin-bottom: 8px; }
 .gruende p { color: var(--leise); }
+.gruende .grund-symbol { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gruen-hell); color: var(--gruen); margin-bottom: 14px; }
+.gruende .grund-symbol svg { width: 30px; height: 30px; }
 .abschluss { background: var(--gruen-hell); text-align: center; }
 .abschluss .huelle { display: grid; gap: 20px; justify-items: center; }
 .abschluss p { max-width: 52ch; color: var(--leise); }
 .nutzen { margin-top: 18px; padding: 14px 18px; background: var(--creme); border-left: 4px solid var(--orange); border-radius: 8px; font-size: 15px; }
 .vorteile { list-style: none; display: grid; gap: 8px; margin: 4px 0 8px; font-size: 15px; }
 .vorteile li::before { content: "✓ "; color: var(--gruen); font-weight: 700; }
-.kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-@media (min-width: 720px) { .vertrauen ul { grid-template-columns: repeat(4, 1fr); } .sets, .gruende { grid-template-columns: repeat(3, 1fr); } .kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
-@media (min-width: 960px) { .kategorien { grid-template-columns: repeat(5, 1fr); } }
 
 /* Training: Unterkategorien */
 .unterkat-gruppe { margin-top: 40px; }
 .unterkat-gruppe h3 { font: 500 28px/1.2 var(--display); margin-bottom: 18px; color: var(--gruen); }
 .unterkategorien { display: grid; gap: 20px; }
-.unterkat { display: grid; gap: 10px; align-content: start; padding: 24px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); }
-.unterkat h4 { font: 600 20px/1.3 var(--text); }
+.unterkat { display: grid; gap: 10px; align-content: start; padding: 24px; border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); box-shadow: 0 2px 10px rgba(26,60,42,.05); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.unterkat:hover { border-color: var(--gold); box-shadow: 0 12px 28px rgba(26,60,42,.12); }
+.unterkat h4 { font: 600 20px/1.3 var(--text); color: var(--gruen); }
 .unterkat p { color: var(--leise); }
 .unterkat .schild { justify-self: start; margin-top: 4px; }
-@media (min-width: 700px) { .unterkategorien { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .unterkategorien { grid-template-columns: repeat(3, 1fr); } }
 
-/* ===== Wuffgut Farbkonzept: Cream, Deep Forest Green, Warm Gold. Nie reines Schwarz, keine Verläufe. ===== */
-:root {
-  --weiss: #FFFFFF; --creme: #F5F0E6; --gruen: #1A3C2A; --gruen-mittel: #2F6B4A; --gruen-hell: #E7EEE4;
-  --orange: #A68B5B; --orange-dunkel: #7A6238; --gold: #A68B5B; --gold-hell: #CDB88C;
-  --tinte: #1F2E25; --leise: #4C5C52; --linie: rgba(26,60,42,.14);
+/* Breakpoints */
+@media (min-width: 720px) {
+  .raster { grid-template-columns: repeat(2, 1fr); }
+  .kanaele { grid-template-columns: repeat(3, 1fr); }
+  .fuss .spalten { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .vertrauen ul { grid-template-columns: repeat(4, 1fr); }
+  .sets, .gruende { grid-template-columns: repeat(3, 1fr); }
 }
-body { background: var(--creme); color: var(--tinte); line-height: 1.7; }
-h1, h2, h3, .buehne h1 { color: var(--gruen); }
-a:hover { color: var(--gruen-mittel); }
-
-.band { background: var(--gruen); color: var(--creme); }
-.kopf { background: var(--gruen); border-bottom: 0; backdrop-filter: none; }
-.kopf .marke { color: var(--creme); }
-.hauptmenue a { color: var(--creme); }
-.hauptmenue a:hover, .hauptmenue a[aria-current="page"] { color: var(--gold-hell); border-bottom-color: var(--gold); }
-.korb-link { color: var(--creme); border-color: var(--creme); }
-.korb-link:hover { background: var(--creme); color: var(--gruen); }
-
-.knopf { background: var(--gruen); color: var(--weiss); border-radius: 12px; }
-.knopf:hover { background: var(--gruen-mittel); color: var(--weiss); box-shadow: 0 6px 16px rgba(26,60,42,.22); }
-.knopf.leise { background: transparent; color: var(--gruen); box-shadow: inset 0 0 0 1.5px var(--gruen); }
-.knopf.leise:hover { background: var(--gruen); color: var(--weiss); }
-.knopf.gold { background: var(--gold); color: var(--weiss); }
-.knopf.gold:hover { background: var(--orange-dunkel); color: var(--weiss); }
-.schild { background: var(--gold-hell); color: var(--gruen); }
-
-.buehne, .abschnitt.creme { background: var(--creme); }
-.buehne h1 em, .abschnitt h2 em { color: var(--gruen-mittel); }
-.dachzeile, .nummer { color: var(--orange-dunkel); }
-
-.kategorie, .unterkat, .kanal { background: var(--weiss); border: 1px solid var(--linie); box-shadow: 0 2px 10px rgba(26,60,42,.05); transition: border-color .2s, box-shadow .2s, transform .2s; }
-.kategorie:hover, .unterkat:hover, .set:hover { border-color: var(--gold); box-shadow: 0 12px 28px rgba(26,60,42,.12); }
-.kategorie h3, .unterkat h4, .kanal h3, .set h3, .unterkat-gruppe h3 { color: var(--gruen); }
-.preis { color: var(--orange-dunkel); font-weight: 700; }
-.set { background: var(--weiss); border-color: var(--gold); }
-.nutzen, .platzhalter, .platzhalter-box { background: var(--creme); border-color: var(--gold); }
-
-.aussage, .vertrauen { background: var(--gruen); color: var(--creme); }
-.aussage blockquote { color: var(--creme); }
-.aussage blockquote::before { background: var(--gold); }
-.aussage a.knopf { background: var(--gold); color: var(--weiss); }
-.aussage a.knopf:hover { background: var(--creme); color: var(--gruen); }
-.korb-summe { background: var(--weiss); }
-
-.fuss { background: var(--gruen); color: var(--creme); border-top: 0; }
-.fuss a { color: var(--creme); }
-.fuss a:hover { color: var(--gold-hell); }
-.fuss h2 { color: var(--gold-hell); }
-.fuss .unten { color: var(--gold-hell); border-top-color: rgba(245,240,230,.2); }
-.fuss .tagline { font: 600 13px/1.4 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-hell); margin-top: 10px; }
-
-/* Hero: großes rundes Logo, Tannen-Silhouette am unteren Rand */
-.buehne { position: relative; overflow: hidden; padding-bottom: clamp(120px, 16vw, 220px); }
-.buehne .huelle { position: relative; z-index: 1; }
-.buehne::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 14vw, 190px); background: url("bilder/tannen.svg") repeat-x center bottom / auto 100%; opacity: .16; pointer-events: none; }
-.buehne-bild.logo-bild { background: none; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold), 0 0 0 10px var(--creme), 0 0 0 11px var(--gold); max-width: 420px; }
-.buehne-bild.logo-bild img { width: 100%; height: 100%; border-radius: 50%; }
-.buehne .unter { color: var(--leise); }
-
-/* Responsive-Korrektur: Kategorie-Kacheln umbrechen (3 + 2) statt abgeschnitten */
-html, body { overflow-x: clip; }
-.kategorien { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+@media (min-width: 700px) { .unterkategorien { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) {
+  .buehne .huelle { grid-template-columns: 1.3fr .7fr; }
+  .raster { grid-template-columns: repeat(3, 1fr); }
+  .produktseite { grid-template-columns: 1fr 1fr; align-items: start; }
+  .korb { grid-template-columns: 1.6fr 1fr; align-items: start; }
+  .aussage .huelle { grid-template-columns: 1.4fr .6fr; align-items: end; }
+  .newsletter { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) { .unterkategorien { grid-template-columns: repeat(3, 1fr); } }
+/* Kategorie-Kacheln umbrechen (3 + 2) statt abgeschnitten */
 @media (min-width: 960px) and (max-width: 1239px) { .kategorien { grid-template-columns: repeat(6, 1fr); } .kategorien > * { grid-column: span 2; } .kategorien > *:nth-child(n+4) { grid-column: span 3; } }
-@media (min-width: 1240px) { .kategorien { grid-template-columns: repeat(5, 1fr); } .kategorien > * { grid-column: auto !important; } }
-.kategorie { min-width: 0; }
-.kopf .huelle { flex-wrap: wrap; }
-
-/* Feinschliff: Icons, Platzhalter, Tannen, Foto, Hover */
-.kategorie .symbol svg { width: 36px; height: 36px; }
-.kategorie:hover .symbol { background: var(--gold); color: var(--weiss); }
-.kategorie .symbol { transition: background .2s, color .2s; }
-.foto, .produkt .foto { background: #EFE7D4 !important; background-image: url("bilder/logo-64.png") !important; background-repeat: no-repeat !important; background-position: calc(100% - 14px) calc(100% - 14px) !important; background-size: 36px !important; }
-.foto svg { color: var(--gruen); opacity: .4; }
-.buehne::after { opacity: .3; }
-.gruende .grund-symbol { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gruen-hell); color: var(--gruen); margin-bottom: 14px; }
-.gruende .grund-symbol svg { width: 30px; height: 30px; }
-.aussage .zitat-bild { filter: saturate(.55) sepia(.25) contrast(.95); }
-.knopf, .knopf.leise { transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
-.knopf:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(26,60,42,.28); }
-.knopf:active { transform: translateY(0); box-shadow: none; }
-.knopf:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.knopf.gold:hover { background: #8d7548; color: var(--weiss); }
-.knopf.leise:hover { background: var(--gruen); color: var(--weiss); }
-
-/* Kopfzeile: Menü auf eigener Zeile, bis Platz für alles ist; umbrechen statt wischen */
-.hauptmenue { overflow-x: visible; flex-wrap: wrap; order: 3; width: 100%; gap: 4px 18px; }
-@media (min-width: 1240px) { .hauptmenue { order: 0; width: auto; flex-wrap: nowrap; } }
+@media (min-width: 1240px) { .kategorien { grid-template-columns: repeat(5, 1fr); } .kategorien > * { grid-column: auto !important; } .hauptmenue { order: 0; width: auto; flex-wrap: nowrap; } }
 @media (max-width: 600px) { .hauptmenue { font-size: 14px; gap: 2px 14px; } .kopf .huelle { gap: 8px 12px; } .marke { font-size: 22px; } .korb-link { padding: 6px 12px; font-size: 14px; } }
-
-/* Hero-Überschrift: "Fürs echte Leben." bleibt in einer Zeile */
-.buehne h1 { font-size: clamp(32px, 5vw, 72px); max-width: none; text-wrap: balance; }
-.buehne h1 em { display: block; white-space: nowrap; }
 @media (max-width: 400px) { .buehne h1 { font-size: 30px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .einblenden { animation: hoch .8s cubic-bezier(.2,.7,.2,1) both; }
+  .einblenden.zwei { animation-delay: .12s; } .einblenden.drei { animation-delay: .24s; }
+  @keyframes hoch { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+}

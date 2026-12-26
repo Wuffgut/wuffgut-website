@@ -1,4 +1,4 @@
-/* Wuffgut – Typografie nach Brand Kit. ANS ENDE von style.css einfügen (oder als eigene Datei nach style.css laden).
+/* Wuffgut – Typografie nach Brand Kit. Wird nach style.css geladen. Die Schriftvariablen (--display, --text) stehen in style.css.
    Cormorant Garamond: Logo-Text und Überschriften (500, 600, dazu 500 kursiv für <em>).
    DM Sans: alles andere (400 und 600). Keine weitere Schrift, keine Stärke 700.
    Schriftdateien liegen im Ordner /fonts/ der Seite (selbst gehostet, keine Verbindung zu Google). */
@@ -8,12 +8,6 @@
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/cormorant-garamond-500-italic.woff2") format("woff2"); }
 @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/dm-sans-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/dm-sans-600-normal.woff2") format("woff2"); }
-
-:root {
-  --gold-dunkel: #7A6238; --gold-hell: #CDB88C;
-  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --text: "DM Sans", "Segoe UI", Arial, sans-serif;
-}
 
 /* Fließtext, Menü: DM Sans 400 */
 body, .hauptmenue, .band, .formular input { font-family: var(--text); font-weight: 400; }
