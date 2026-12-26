@@ -47,7 +47,10 @@ const BILDER = `(async () => {
 const SPRUNG = (id) => `(async () => {
   const z = document.getElementById(${JSON.stringify(id)}); if (!z) return null;
   window.scrollTo(0, 0); location.hash = ""; await new Promise(r => setTimeout(r, 20));
-  location.hash = ${JSON.stringify("#" + id)}; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  location.hash = ${JSON.stringify("#" + id)};
+  /* Weiches Scrollen (scroll-behavior: smooth, alter Stand) abwarten: erst messen, wenn die Position 200 ms still steht */
+  let letzte = -1, still = 0, n = 0;
+  while (still < 200 && n++ < 100) { await new Promise(r => setTimeout(r, 50)); if (Math.abs(scrollY - letzte) < 0.5) still += 50; else { still = 0; letzte = scrollY; } }
   const k = document.querySelector(".kopf").getBoundingClientRect(), t = z.getBoundingClientRect();
   const fix = getComputedStyle(document.querySelector(".kopf")).position === "sticky";
   return { id: ${JSON.stringify(id)}, zielOben: Math.round(t.top), kopfUnten: Math.round(k.bottom), verdeckt: fix && t.top < k.bottom - 1 };
