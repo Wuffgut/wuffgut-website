@@ -1,0 +1,50 @@
+/* Wuffgut – Typografie nach Brand Kit. ANS ENDE von style.css einfügen (oder als eigene Datei nach style.css laden).
+   Cormorant Garamond: Logo-Text und Überschriften (500, 600, dazu 500 kursiv für <em>).
+   DM Sans: alles andere (400 und 600). Keine weitere Schrift, keine Stärke 700.
+   Schriftdateien liegen im Ordner /fonts/ der Seite (selbst gehostet, keine Verbindung zu Google). */
+
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/cormorant-garamond-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/cormorant-garamond-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/cormorant-garamond-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/dm-sans-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/dm-sans-600-normal.woff2") format("woff2"); }
+
+:root {
+  --gold-dunkel: #7A6238; --gold-hell: #CDB88C;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --text: "DM Sans", "Segoe UI", Arial, sans-serif;
+}
+
+/* Fließtext, Menü: DM Sans 400 */
+body, .hauptmenue, .band, .formular input { font-family: var(--text); font-weight: 400; }
+
+/* Logo-Text und Überschriften: Cormorant Garamond */
+.marke, h1, h2, h3, .buehne h1, h1.seite, .abschnitt h2, .aussage blockquote,
+.produktseite h1, .kategorie h3, .set h3, .gruende h3, .text h3, .kanal h3, .unterkat-gruppe h3 { font-family: var(--display); }
+.marke { font-weight: 600; }
+h1, h2, h3, .buehne h1, h1.seite, .abschnitt h2, .aussage blockquote { font-weight: 500; }
+h1 em, h2 em, blockquote em { font-style: italic; font-weight: 500; }
+
+/* Aber: Überschriften im Fuß und Karten-Titel in Produktlisten sind Akzent-/Gebrauchstext → DM Sans */
+.fuss h2, .produkt h3, .unterkat h4, .vertrauen strong, .faq summary { font-family: var(--text); font-weight: 600; }
+
+/* Menü: DM Sans 400 (Menü-Hover bleibt 400, nur Farbe/Linie wechselt) */
+.hauptmenue a { font-family: var(--text); font-weight: 400; }
+
+/* Knöpfe, Preise, Warenkorb-Link, Formular-Beschriftung: DM Sans 600 */
+.knopf, button, .korb-link, .formular label, .kategorie .weiter, .set .weiter,
+.preis, .produktseite .preis, .korb-summe .gesamt { font-family: var(--text); font-weight: 600; }
+
+/* Akzenttexte: DM Sans 600, Großbuchstaben mit Abstand, Gold */
+.dachzeile, .nummer, .schild, .produkt .kat, .korb-tabelle th, .fuss h2, .fuss .tagline, .vorteile li::before {
+  font-family: var(--text); font-weight: 600; text-transform: uppercase; letter-spacing: .16em;
+}
+/* Gold: auf Creme/Weiß das dunkle Gold (Kontrast ca. 5:1), auf Waldgrün das helle Gold */
+.dachzeile, .nummer, .produkt .kat, .korb-tabelle th { color: var(--gold-dunkel); }
+.fuss h2, .fuss .tagline { color: var(--gold-hell); }
+.schild { background: var(--gold-hell); color: var(--gruen); }
+.faq summary::after { color: var(--gold-dunkel); }
+
+/* Eingebaute Stile ohne Fremdstärken */
+.platzhalter, .platzhalter-box, .hinweis { font-family: var(--text); font-weight: 400; }
+b, strong { font-weight: 600; }
