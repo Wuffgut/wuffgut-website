@@ -1,0 +1,180 @@
+{
+  "seiten": [
+    {
+      "datei": "404.html",
+      "index": false,
+      "titel": "Seite nicht gefunden · Wuffgut"
+    },
+    {
+      "datei": "agb.html",
+      "index": false,
+      "titel": "AGB (Platzhalter) · Wuffgut"
+    },
+    {
+      "datei": "datenschutz.html",
+      "index": false,
+      "titel": "Datenschutz (Platzhalter) · Wuffgut"
+    },
+    {
+      "datei": "faq.html",
+      "index": true,
+      "titel": "FAQ · Häufige Fragen · Wuffgut"
+    },
+    {
+      "datei": "impressum.html",
+      "index": true,
+      "titel": "Impressum · Wuffgut"
+    },
+    {
+      "datei": "index.html",
+      "index": true,
+      "titel": "Wuffgut · Hundebedarf mit Liebe zum Hund"
+    },
+    {
+      "datei": "kauartikel-finder.html",
+      "index": true,
+      "titel": "Kauartikel-Finder · Wuffgut"
+    },
+    {
+      "datei": "kauspass.html",
+      "index": true,
+      "titel": "Kauspaß · Wuffgut"
+    },
+    {
+      "datei": "kontakt.html",
+      "index": true,
+      "titel": "Kontakt · Wuffgut"
+    },
+    {
+      "datei": "pflege.html",
+      "index": true,
+      "titel": "Pflege · Wuffgut"
+    },
+    {
+      "datei": "training.html",
+      "index": true,
+      "titel": "Training · Wuffgut"
+    },
+    {
+      "datei": "trockenfutter.html",
+      "index": true,
+      "titel": "Trockenfutter · Wuffgut"
+    },
+    {
+      "datei": "ueber-uns.html",
+      "index": true,
+      "titel": "Über uns · Wuffgut"
+    },
+    {
+      "datei": "versand.html",
+      "index": false,
+      "titel": "Versand & Zahlung (Platzhalter) · Wuffgut"
+    },
+    {
+      "datei": "warenkorb.html",
+      "index": false,
+      "titel": "Warenkorb · Wuffgut"
+    },
+    {
+      "datei": "widerruf.html",
+      "index": false,
+      "titel": "Widerruf (Platzhalter) · Wuffgut"
+    },
+    {
+      "datei": "zubehoer.html",
+      "index": true,
+      "titel": "Zubehör · Wuffgut"
+    },
+    {
+      "datei": "kauspass-1.html",
+      "index": false,
+      "titel": "Produkt-Platzhalter · Kauspaß · Wuffgut"
+    },
+    {
+      "datei": "trockenfutter-1.html",
+      "index": false,
+      "titel": "Produkt-Platzhalter · Trockenfutter · Wuffgut"
+    },
+    {
+      "datei": "zubehoer-1.html",
+      "index": false,
+      "titel": "Produkt-Platzhalter · Zubehör · Wuffgut"
+    },
+    {
+      "datei": "pflege-1.html",
+      "index": false,
+      "titel": "Produkt-Platzhalter · Pflege · Wuffgut"
+    },
+    {
+      "datei": "training-1.html",
+      "index": false,
+      "titel": "Produkt-Platzhalter · Training · Wuffgut"
+    },
+    {
+      "datei": "kauartikel-beispiel-a.html",
+      "index": false,
+      "titel": "Beispiel-Kauartikel A · Kauspaß · Wuffgut"
+    },
+    {
+      "datei": "kauartikel-beispiel-b.html",
+      "index": false,
+      "titel": "Beispiel-Kauartikel B · Kauspaß · Wuffgut"
+    },
+    {
+      "datei": "kauartikel-beispiel-c.html",
+      "index": false,
+      "titel": "Beispiel-Kauartikel C · Kauspaß · Wuffgut"
+    },
+    {
+      "datei": "gassi-set.html",
+      "index": false,
+      "titel": "Gassi-Set · Zubehör · Wuffgut"
+    },
+    {
+      "datei": "kauspass-probierpaket.html",
+      "index": false,
+      "titel": "Kauspaß-Probierpaket · Kauspaß · Wuffgut"
+    },
+    {
+      "datei": "pfoten-fellpflege-set.html",
+      "index": false,
+      "titel": "Pfoten- & Fellpflege · Pflege · Wuffgut"
+    },
+    {
+      "datei": "spielzeug-zubehoer.html",
+      "index": false,
+      "titel": "Umgezogen: Zubehör · Wuffgut",
+      "weiterleitung": "zubehoer.html"
+    },
+    {
+      "datei": "spielzeug-1.html",
+      "index": false,
+      "titel": "Umgezogen: Produkt-Platzhalter Zubehör · Wuffgut",
+      "weiterleitung": "zubehoer-1.html"
+    },
+    {
+      "datei": "kauartikel-beispiel.html",
+      "index": false,
+      "titel": "Umgezogen: Beispiel-Kauartikel B · Wuffgut",
+      "weiterleitung": "kauartikel-beispiel-b.html"
+    }
+  ],
+  "assets": {
+    "css": "bfc9d32030",
+    "finder": "453c5b6131",
+    "seite": "71365e2434"
+  },
+  "sitemap": [
+    "https://wuffgut.de/",
+    "https://wuffgut.de/faq.html",
+    "https://wuffgut.de/impressum.html",
+    "https://wuffgut.de/kauartikel-finder.html",
+    "https://wuffgut.de/kauspass.html",
+    "https://wuffgut.de/kontakt.html",
+    "https://wuffgut.de/pflege.html",
+    "https://wuffgut.de/training.html",
+    "https://wuffgut.de/trockenfutter.html",
+    "https://wuffgut.de/ueber-uns.html",
+    "https://wuffgut.de/zubehoer.html"
+  ]
+}

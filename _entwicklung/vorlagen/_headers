@@ -1,0 +1,24 @@
+# Vorlage für Netlify / Cloudflare Pages. Erst bei einem Hosterwechsel verwenden (GitHub Pages ignoriert diese Datei).
+# Zum Einsatz in den Hauptordner kopieren. Bei Shop/Zahlung die CSP gezielt erweitern (siehe _entwicklung/SICHERHEIT.md).
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/bilder/*
+  Cache-Control: public, max-age=2592000
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Weiterleitungen (Netlify: in eine Datei _redirects übernehmen)
+# /spielzeug-zubehoer.html  /zubehoer.html  301
+# /spielzeug-1.html         /zubehoer-1.html  301
+# /kauartikel-beispiel.html /kauartikel-beispiel-b.html  301

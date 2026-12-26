@@ -1,0 +1,59 @@
+{
+  "_hinweis": "Zentrale Seitenangaben. Eine Änderung hier wirkt nach dem Build auf allen Seiten. Kontaktdaten erst eintragen, wenn Malte sie bestätigt hat (siehe _entwicklung/ENTSCHEIDUNGEN.md).",
+  "domain": "https://wuffgut.de",
+  "name": "Wuffgut",
+  "tagline": "Gutes Futter. Gute Wege. Bestes Leben.",
+  "sprache": "de",
+  "locale": "de_DE",
+  "jahr": "2026",
+  "band": "Vorschau: Der Shop ist noch nicht angebunden. Produkte, Preise und Kontaktdaten sind Platzhalter.",
+  "ogBild": { "pfad": "bilder/logo-400.png", "breite": 400, "hoehe": 400, "typ": "image/png", "alt": "Wuffgut Logo: Hund und Napf im Wald" },
+  "themeColor": "#1A3C2A",
+  "hauptmenue": [
+    { "id": "kauspass", "name": "Kauspaß", "url": "kauspass.html" },
+    { "id": "trockenfutter", "name": "Trockenfutter", "url": "trockenfutter.html" },
+    { "id": "zubehoer", "name": "Zubehör", "url": "zubehoer.html" },
+    { "id": "pflege", "name": "Pflege", "url": "pflege.html" },
+    { "id": "training", "name": "Training", "url": "training.html" },
+    { "id": "ueber-uns", "name": "Über uns", "url": "ueber-uns.html" },
+    { "id": "faq", "name": "FAQ", "url": "faq.html" },
+    { "id": "kontakt", "name": "Kontakt", "url": "kontakt.html" }
+  ],
+  "fuss": [
+    { "titel": "Shop", "links": [
+      { "name": "Kauspaß", "url": "kauspass.html" },
+      { "name": "Trockenfutter", "url": "trockenfutter.html" },
+      { "name": "Zubehör", "url": "zubehoer.html" },
+      { "name": "Pflege", "url": "pflege.html" },
+      { "name": "Training", "url": "training.html" },
+      { "name": "Warenkorb", "url": "warenkorb.html" }
+    ] },
+    { "titel": "Wuffgut", "links": [
+      { "name": "Über uns", "url": "ueber-uns.html" },
+      { "name": "FAQ", "url": "faq.html" },
+      { "name": "Kontakt", "url": "kontakt.html" },
+      { "name": "Newsletter", "url": "./#newsletter" },
+      { "name": "Instagram", "url": "kontakt.html#instagram" },
+      { "name": "WhatsApp", "url": "kontakt.html#whatsapp" }
+    ] },
+    { "titel": "Rechtliches", "links": [
+      { "name": "Impressum", "url": "impressum.html" },
+      { "name": "Datenschutz", "url": "datenschutz.html" },
+      { "name": "AGB", "url": "agb.html" },
+      { "name": "Widerruf", "url": "widerruf.html" },
+      { "name": "Versand & Zahlung", "url": "versand.html" }
+    ] }
+  ],
+  "kontakt": {
+    "_hinweis": "null = noch nicht bestätigt, es erscheint der Platzhalter. Erst nach Bestätigung durch Malte eintragen. email z. B. \"info@wuffgut.de\", whatsapp als internationale Nummer ohne Leerzeichen z. B. \"4915...\", instagram als Profilname ohne @.",
+    "email": null,
+    "whatsapp": null,
+    "instagram": null
+  },
+  "warenkorbAnzahl": 0,
+  "newsletter": {
+    "_hinweis": "aktiv bleibt false, bis ein Newsletter-Dienst mit Double-Opt-in angebunden und der Datenschutztext ergänzt ist. action ist dann die POST-Adresse des Dienstes (auch in der CSP form-action eintragen).",
+    "aktiv": false,
+    "action": ""
+  }
+}

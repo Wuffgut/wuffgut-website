@@ -1,0 +1,19 @@
+/* Wuffgut – Hilfsklassen für Abstände und Farben. Ersetzen die früheren style="…"-Angaben im HTML.
+   Stehen am Ende, damit sie Komponentenwerte gezielt überschreiben. Neue Abstände nur über die Variablen. */
+.mt-0 { margin-top: 0; }
+.mt-8 { margin-top: var(--a-8); }
+.mt-10 { margin-top: var(--a-10); }
+.mt-12 { margin-top: var(--a-12); }
+.mt-14 { margin-top: var(--a-14); }
+.mt-16 { margin-top: var(--a-16); }
+.mt-20 { margin-top: var(--a-20); }
+.mt-22 { margin-top: var(--a-22); }
+.mt-24 { margin-top: var(--a-24); }
+.mt-28 { margin-top: var(--a-28); }
+.mt-32 { margin-top: var(--a-32); }
+.mt-36 { margin-top: var(--a-36); }
+.mt-40 { margin-top: var(--a-40); }
+.mb-0 { margin-bottom: 0; }
+.mb-10 { margin-bottom: var(--a-10); }
+.leise { color: var(--leise); }
+.klein { font-size: var(--fs-14); }

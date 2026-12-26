@@ -1,0 +1,76 @@
+/* Wuffgut – Seitengerüst: Hülle, Hinweisband, Kopf mit Navigation, Bühne, Abschnitte, Raster, Fuß. */
+.huelle { width: min(100% - 2 * var(--rand), var(--breit)); margin-inline: auto; }
+
+/* Hinweisband: Vorschau */
+.band { background: var(--gruen); color: var(--creme); font-size: var(--fs-14); text-align: center; padding: var(--a-8) var(--a-16); }
+
+/* Kopf mit Shop-Navigation */
+.kopf { position: sticky; top: 0; z-index: 5; background: var(--gruen); }
+.kopf .huelle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a-10) var(--a-24); padding: var(--a-14) 0; }
+.marke { display: inline-flex; align-items: center; gap: var(--a-10); font: 600 var(--fs-26)/1 var(--display); color: var(--gruen); text-decoration: none; letter-spacing: -.01em; }
+.kopf .marke { color: var(--creme); }
+.marke svg { width: 30px; height: 30px; }
+.marke img { width: 44px; height: 44px; border-radius: 50%; }
+/* Menü auf eigener Zeile, bis Platz für alles ist; umbrechen statt wischen */
+.hauptmenue { order: 3; width: 100%; display: flex; flex-wrap: wrap; gap: var(--a-4) var(--a-18); font-size: var(--fs-15); padding-bottom: var(--a-2); }
+.hauptmenue a { color: var(--creme); text-decoration: none; white-space: nowrap; padding: var(--a-4) 0; border-bottom: 2px solid transparent; }
+.hauptmenue a:hover, .hauptmenue a[aria-current="page"] { color: var(--gold-hell); border-bottom-color: var(--gold); }
+.korb-link { display: inline-flex; align-items: center; gap: var(--a-8); font-weight: 600; font-size: var(--fs-15); color: var(--creme); text-decoration: none; border: 1.5px solid var(--creme); border-radius: var(--rund-pille); padding: var(--a-8) var(--a-16); }
+.korb-link:hover, .korb-link[aria-current="page"] { background: var(--creme); color: var(--gruen); }
+.korb-link svg { width: 18px; height: 18px; }
+@media (max-width: 600px) {
+  .kopf .huelle { gap: var(--a-8) var(--a-12); }
+  .hauptmenue { font-size: var(--fs-14); gap: var(--a-2) var(--a-14); }
+  .marke { font-size: 22px; }
+  .korb-link { padding: var(--a-6) var(--a-12); font-size: var(--fs-14); }
+}
+@media (min-width: 1240px) { .hauptmenue { order: 0; width: auto; flex-wrap: nowrap; } }
+/* Handy quer: wenig Höhe, der Kopf scrollt mit statt einen Teil des Bildschirms zu belegen */
+@media (max-height: 500px) and (orientation: landscape) { .kopf { position: static; } :root { --kopf-hoehe: 0px; } }
+
+/* Bühne: großes rundes Logo oder Foto, Tannen-Silhouette am unteren Rand */
+.buehne { position: relative; overflow: hidden; padding: clamp(56px, 9vw, 128px) 0 clamp(120px, 16vw, 220px); background: var(--creme); }
+.buehne::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 14vw, 190px); background: url("../bilder/tannen.svg") repeat-x center bottom / auto 100%; opacity: .3; pointer-events: none; }
+.buehne .huelle { position: relative; z-index: 1; display: grid; gap: var(--a-40); align-items: center; }
+.dachzeile { font: 600 var(--fs-13)/1.7 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dunkel); margin-bottom: var(--a-18); }
+.buehne h1 { font: 500 clamp(32px, 5vw, 72px)/1 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+.buehne h1 em { font-style: italic; color: var(--gruen-mittel); display: block; white-space: nowrap; }
+.buehne .unter { max-width: 38ch; margin-top: var(--a-24); font-size: clamp(18px, 1.2vw + 12px, 22px); color: var(--leise); }
+.aufrufe { display: flex; flex-wrap: wrap; gap: var(--a-12); margin-top: 34px; }
+.buehne-bild { aspect-ratio: 1; border-radius: 50%; background: var(--gruen-hell); display: grid; place-items: center; position: relative; max-width: 460px; width: 100%; justify-self: center; }
+.buehne-bild.logo-bild { background: none; box-shadow: 0 0 0 2px var(--gold), 0 0 0 10px var(--creme), 0 0 0 11px var(--gold); max-width: 420px; }
+.buehne-bild.logo-bild img { width: 100%; height: 100%; border-radius: 50%; }
+.buehne-bild.foto-bild { overflow: hidden; }
+.buehne-bild.foto-bild img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 420px) { .buehne h1 { font-size: 30px; } }
+@media (min-width: 960px) { .buehne .huelle { grid-template-columns: 1.3fr .7fr; } }
+
+/* Abschnitte */
+.abschnitt { padding: var(--abschnitt) 0; }
+.abschnitt.creme { background: var(--creme); }
+.kopfzeile { display: grid; gap: var(--a-10); margin-bottom: clamp(32px, 4vw, 56px); max-width: 60ch; }
+.kopfzeile p { color: var(--leise); font-size: 1.08em; }
+.nummer { font: 600 var(--fs-13)/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dunkel); }
+h1.seite, .abschnitt h2 { font: 500 var(--fs-seite)/1.05 var(--display); letter-spacing: -.02em; }
+.abschnitt h2 em { font-style: italic; color: var(--gruen-mittel); }
+.text { max-width: 62ch; }
+.text p + p:not([class*="mt-"]), .text p + h3, .text ul + p { margin-top: 1em; }
+.text h3 { font: 500 var(--fs-26)/1.2 var(--display); margin-top: 1.6em; }
+.text ul { margin: .8em 0 0 1.2em; }
+
+/* Raster für Produktkarten */
+.raster { display: grid; gap: var(--a-28); }
+@media (min-width: 720px) { .raster { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .raster { grid-template-columns: repeat(3, 1fr); } }
+
+/* Fuß */
+.fuss { background: var(--gruen); color: var(--creme); padding: var(--a-64) 0 var(--a-40); font-size: var(--fs-15); }
+.fuss .spalten { display: grid; gap: var(--a-32); }
+.fuss h2 { font: 600 var(--fs-13)/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-hell); margin-bottom: var(--a-14); }
+.fuss ul { list-style: none; display: grid; gap: var(--a-8); }
+.fuss a { color: var(--creme); text-decoration: none; }
+.fuss li a, .fuss .unten a { display: inline-block; padding: var(--a-4) 0; margin: calc(var(--a-4) * -1) 0; }
+.fuss a:hover { color: var(--gold-hell); text-decoration: underline; }
+.fuss .tagline { font: 600 var(--fs-13)/1.4 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-hell); margin-top: var(--a-10); }
+.fuss .unten { margin-top: var(--a-48); padding-top: var(--a-20); border-top: 1px solid var(--linie-hell); color: var(--gold-hell); font-size: var(--fs-14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--a-12); }
+@media (min-width: 720px) { .fuss .spalten { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }

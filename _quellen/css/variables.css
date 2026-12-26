@@ -1,0 +1,78 @@
+/* Wuffgut – Variablen. Farbkonzept: Cream, Deep Forest Green, Warm Gold. Nie reines Schwarz, keine Verläufe.
+   Farben, Abstände und Schriftgrößen nur über diese Variablen.
+   Gold #A68B5B ist für Flächen, Linien und Schilder; als Schriftfarbe auf hellem Grund nur das dunkle Gold #7A6238.
+   Breakpoints (einheitlich, in px): bis 420 · bis 600 · ab 720 · ab 960 · ab 1240.
+   (Media Queries können keine Variablen nutzen, darum stehen die Werte hier als Liste.) */
+:root {
+  /* Farben */
+  --weiss: #FFFFFF;
+  --creme: #F5F0E6;
+  --foto-grund: #EFE7D4;
+  --gruen: #1A3C2A;
+  --gruen-mittel: #2F6B4A;
+  --gruen-hell: #E7EEE4;
+  --gold: #A68B5B;
+  --gold-hover: #8D7548;
+  --gold-hell: #CDB88C;
+  --gold-dunkel: #7A6238;
+  --tinte: #1F2E25;
+  --leise: #4C5C52;
+  --linie: rgba(26,60,42,.14);
+  --linie-hell: rgba(245,240,230,.2);
+  --rand-eingabe: rgba(31,42,36,.3);
+
+  /* Schatten */
+  --schatten-ruhe: 0 2px 10px rgba(26,60,42,.05);
+  --schatten-hover: 0 12px 28px rgba(26,60,42,.12);
+  --schatten-knopf: 0 8px 18px rgba(26,60,42,.28);
+  --schatten-foto: 0 14px 30px rgba(31,42,36,.08);
+
+  /* Schriften (Dateien in fonts.css) */
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --text: "DM Sans", "Segoe UI", Arial, sans-serif;
+
+  /* Schriftgrößen */
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-18: 18px;
+  --fs-19: 19px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-26: 26px;
+  --fs-28: 28px;
+  --fs-text: clamp(16px, .6vw + 13px, 18px);
+  --fs-seite: clamp(32px, 4.4vw, 56px);
+
+  /* Abstände */
+  --a-2: 2px;
+  --a-4: 4px;
+  --a-6: 6px;
+  --a-8: 8px;
+  --a-10: 10px;
+  --a-12: 12px;
+  --a-14: 14px;
+  --a-16: 16px;
+  --a-18: 18px;
+  --a-20: 20px;
+  --a-22: 22px;
+  --a-24: 24px;
+  --a-28: 28px;
+  --a-32: 32px;
+  --a-36: 36px;
+  --a-40: 40px;
+  --a-48: 48px;
+  --a-64: 64px;
+  --abschnitt: clamp(64px, 8vw, 120px);
+
+  /* Maße */
+  --breit: 1160px;
+  --rand: clamp(20px, 5vw, 56px);
+  --rund: 18px;
+  --rund-klein: 12px;
+  --rund-pille: 999px;
+  /* Höhe des fixierten Kopfs; seite.js setzt den echten Wert, das hier ist der Ersatz ohne JavaScript */
+  --kopf-hoehe: 132px;
+}
+@media (min-width: 1240px) { :root { --kopf-hoehe: 74px; } }

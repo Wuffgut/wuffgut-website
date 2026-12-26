@@ -1,0 +1,35 @@
+/* Wuffgut – Shop-Teile: Brotkrumen, Produktseite, Kaufen-Bereich, Eckdaten, Warenkorb. */
+
+/* Brotkrumen */
+.brotkrumen { font-size: var(--fs-14); color: var(--leise); padding: var(--a-20) 0 0; }
+.brotkrumen.in-buehne { padding: 0 0 var(--a-18); }
+.brotkrumen a { color: var(--leise); display: inline-block; padding: var(--a-4) 0; margin: calc(var(--a-4) * -1) 0; }
+.brotkrumen ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0 .35em; }
+.brotkrumen li + li::before { content: "›"; margin-right: .35em; }
+
+/* Produktseite */
+.produktseite { display: grid; gap: clamp(28px, 5vw, 64px); padding: var(--a-28) 0 clamp(64px, 8vw, 110px); }
+.produktseite h1 { font: 500 clamp(32px, 4vw, 48px)/1.1 var(--display); letter-spacing: -.015em; overflow-wrap: anywhere; hyphens: auto; }
+.produktseite .preis { font-size: var(--fs-24); margin-top: var(--a-10); }
+.produktseite .kleingedruckt { font-size: var(--fs-14); color: var(--leise); margin-top: var(--a-4); }
+.kaufen { display: flex; flex-wrap: wrap; gap: var(--a-12); align-items: center; margin: var(--a-28) 0; }
+.menge { display: inline-flex; align-items: center; gap: var(--a-8); font-size: var(--fs-15); }
+.menge input { width: 72px; padding: var(--a-12); border: 1.5px solid var(--linie); border-radius: var(--rund-klein); font: inherit; }
+.eckdaten { border-top: 1px solid var(--linie); margin-top: var(--a-8); }
+.eckdaten div { display: grid; grid-template-columns: 11em 1fr; gap: var(--a-12); padding: var(--a-14) 0; border-bottom: 1px solid var(--linie); font-size: var(--fs-15); }
+.eckdaten dt { color: var(--leise); }
+.eckdaten dd { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .eckdaten div { grid-template-columns: 9em 1fr; } }
+@media (min-width: 960px) { .produktseite { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* Warenkorb */
+.korb { display: grid; gap: var(--a-32); }
+/* Tabelle darf auf sehr schmalen Bildschirmen seitlich scrollen, statt die Seite zu verbreitern */
+.korb-rolle { overflow-x: auto; }
+.korb-tabelle { width: 100%; border-collapse: collapse; font-size: var(--fs-15); }
+.korb-tabelle th { text-align: left; font: 600 var(--fs-13)/1.7 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dunkel); padding: var(--a-10) var(--a-8); border-bottom: 1px solid var(--linie); }
+.korb-tabelle td { padding: var(--a-18) var(--a-8); border-bottom: 1px solid var(--linie); vertical-align: middle; }
+.korb-summe { background: var(--weiss); border-radius: var(--rund); padding: var(--a-28); display: grid; gap: var(--a-12); align-content: start; }
+.korb-summe div { display: flex; justify-content: space-between; gap: var(--a-12); }
+.korb-summe .gesamt { font-weight: 600; border-top: 1px solid var(--linie); padding-top: var(--a-12); }
+@media (min-width: 960px) { .korb { grid-template-columns: 1.6fr 1fr; align-items: start; } }

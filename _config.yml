@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll): Diese Dateien und Ordner werden NICHT veröffentlicht.
+# Ordner, die mit _ beginnen (_quellen, _werkzeuge, _entwicklung, _archiv), lässt Jekyll ohnehin weg.
+# Die Liste hier sichert zusätzlich Dateien ab, die nicht mit _ beginnen.
+# Nach dem ersten Veröffentlichen prüfen: https://wuffgut.de/AGENTS.md und https://wuffgut.de/_quellen/daten/produkte.json müssen 404 liefern.
+exclude:
+  - AGENTS.md
+  - README.md
+  - "*.md"
+  - package.json
+  - node_modules
+  - _quellen
+  - _werkzeuge
+  - _entwicklung
+  - _archiv

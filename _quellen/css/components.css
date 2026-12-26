@@ -1,0 +1,146 @@
+/* Wuffgut – wiederverwendbare Bausteine: Knöpfe, Schilder, Platzhalter, Karten, Module. */
+
+/* Knöpfe */
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: var(--a-10); padding: var(--a-14) 26px; background: var(--gruen); color: var(--weiss); text-decoration: none; font: 600 16px/1.2 var(--text); border: 0; border-radius: var(--rund-klein); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
+.knopf:disabled, .knopf[aria-disabled="true"] { background: var(--gruen-hell); color: var(--leise); cursor: not-allowed; transform: none; box-shadow: none; }
+.knopf:hover { background: var(--gruen-mittel); color: var(--weiss); transform: translateY(-2px); box-shadow: var(--schatten-knopf); }
+.knopf:active { transform: translateY(0); box-shadow: none; }
+.knopf:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.knopf.leise { background: transparent; color: var(--gruen); box-shadow: inset 0 0 0 1.5px var(--gruen); }
+.knopf.leise:hover { background: var(--gruen); color: var(--weiss); }
+.knopf.gold { background: var(--gold); color: var(--weiss); }
+.knopf.gold:hover { background: var(--gold-hover); color: var(--weiss); }
+/* Gesperrte Knöpfe reagieren nicht auf Hover (vorher hob sich auch ein gesperrter Knopf an) */
+.knopf:disabled:hover, .knopf[aria-disabled="true"]:hover { background: var(--gruen-hell); color: var(--leise); transform: none; box-shadow: none; }
+.knopf.leise:disabled:hover, .knopf.leise[aria-disabled="true"]:hover { background: transparent; color: var(--gruen); box-shadow: inset 0 0 0 1.5px var(--gruen); }
+
+/* Platzhalter deutlich markieren */
+.platzhalter { display: inline-block; background: var(--creme); border: 1.5px dashed var(--gold); border-radius: 8px; padding: var(--a-2) var(--a-10); color: var(--tinte); font-family: var(--text); font-weight: 400; font-size: .92em; }
+.platzhalter-box { background: var(--creme); border: 2px dashed var(--gold); border-radius: var(--rund); padding: clamp(20px, 3vw, 32px); font-family: var(--text); font-weight: 400; }
+.box-titel { font: 500 var(--fs-26)/1.2 var(--display); }
+.legende-titel { font: 500 var(--fs-24)/1.2 var(--display); }
+.schild { display: inline-block; background: var(--gold-hell); color: var(--gruen); font: 600 var(--fs-12)/1 var(--text); letter-spacing: .16em; text-transform: uppercase; padding: var(--a-6) var(--a-10); border-radius: var(--rund-pille); }
+
+/* Kategoriekarten (Startseite) */
+.kategorien { display: grid; gap: var(--a-20); grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.kategorie { display: grid; gap: var(--a-14); padding: var(--a-28); border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); box-shadow: var(--schatten-ruhe); text-decoration: none; color: var(--tinte); transition: border-color .2s, box-shadow .2s, transform .2s; min-width: 0; }
+.kategorie:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: var(--schatten-hover); color: var(--tinte); }
+.kategorie .symbol { width: 64px; height: 64px; border-radius: 50%; background: var(--gruen-hell); display: grid; place-items: center; color: var(--gruen); transition: background .2s, color .2s; }
+.kategorie:hover .symbol { background: var(--gold); color: var(--weiss); }
+.kategorie .symbol svg { width: 36px; height: 36px; }
+.kategorie h3 { font: 500 var(--fs-28)/1.1 var(--display); }
+.kategorie p { color: var(--leise); }
+.kategorie .weiter { font-weight: 600; color: var(--gruen); }
+/* Kacheln umbrechen (3 + 2) statt abgeschnitten */
+@media (min-width: 960px) and (max-width: 1239.98px) {
+  .kategorien { grid-template-columns: repeat(6, 1fr); }
+  .kategorien > * { grid-column: span 2; }
+  .kategorien > :nth-child(n+4) { grid-column: span 3; }
+}
+@media (min-width: 1240px) { .kategorien { grid-template-columns: repeat(5, 1fr); } }
+
+/* Produktkarten (Platzhalter-Foto: Creme-Fläche mit kleinem Logo) */
+.produkt { display: grid; gap: var(--a-12); align-content: start; text-decoration: none; color: var(--tinte); min-width: 0; }
+.produkt:hover { color: var(--tinte); }
+.produkt:hover .foto { box-shadow: var(--schatten-foto); }
+.foto { aspect-ratio: 1; border-radius: var(--rund); display: grid; place-items: center; position: relative; transition: box-shadow .2s; background: var(--foto-grund) url("../bilder/logo-64.png") no-repeat calc(100% - 14px) calc(100% - 14px) / 36px; }
+.foto img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.foto svg { width: 34%; color: var(--gruen); opacity: .4; }
+.foto .schild { position: absolute; top: var(--a-14); left: var(--a-14); }
+.foto .hinweis { position: absolute; bottom: var(--a-14); font-size: var(--fs-13); color: var(--leise); }
+/* Lange Produktnamen umbrechen statt über den Rand zu laufen */
+.produkt h3 { font: 600 var(--fs-19)/1.3 var(--text); overflow-wrap: anywhere; hyphens: auto; }
+.produkt .kat { font-size: var(--fs-13); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dunkel); overflow-wrap: anywhere; }
+.preis { font-weight: 600; color: var(--gold-dunkel); }
+
+/* Sets */
+.sets { display: grid; gap: var(--a-20); }
+.set { display: grid; gap: var(--a-12); align-content: start; padding: var(--a-28); border-radius: var(--rund); background: var(--weiss); border: 2px solid var(--gold); text-decoration: none; color: var(--tinte); transition: transform .2s, box-shadow .2s; }
+.set:hover { transform: translateY(-3px); box-shadow: var(--schatten-hover); color: var(--tinte); }
+.set h3 { font: 500 var(--fs-28)/1.1 var(--display); }
+.set p { color: var(--leise); }
+.set .schild { justify-self: start; }
+.set .weiter { font-weight: 600; color: var(--gruen); }
+
+/* Versprechen-Leiste und Gründe */
+.aussage, .vertrauen { background: var(--gruen); color: var(--creme); }
+.vertrauen ul { list-style: none; display: grid; gap: var(--a-14); padding: var(--a-22) 0; }
+.vertrauen li { display: grid; gap: var(--a-2); }
+.vertrauen strong { font: 600 17px/1.2 var(--text); }
+.vertrauen span { font-size: var(--fs-14); opacity: .92; }
+.gruende { display: grid; gap: var(--a-28); }
+.gruende h3 { font-size: var(--fs-24); line-height: 1.2; margin-bottom: var(--a-8); }
+.gruende p { color: var(--leise); }
+.gruende .grund-symbol { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gruen-hell); color: var(--gruen); margin-bottom: var(--a-14); }
+.gruende .grund-symbol svg { width: 30px; height: 30px; }
+@media (min-width: 720px) {
+  .vertrauen ul { grid-template-columns: repeat(4, 1fr); }
+  .sets, .gruende { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Aussage mit Foto */
+.aussage .huelle { display: grid; gap: var(--a-28); align-items: center; }
+.aussage blockquote { font: 500 clamp(28px, 3.8vw, 48px)/1.2 var(--display); letter-spacing: -.01em; max-width: 24ch; }
+.aussage blockquote::before { content: ""; display: block; width: 56px; height: 4px; background: var(--gold); margin-bottom: 26px; border-radius: 2px; }
+.aussage a.knopf { background: var(--gold); color: var(--weiss); }
+.aussage a.knopf:hover { background: var(--creme); color: var(--gruen); }
+.aussage .zitat-bild { width: 100%; max-height: 360px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--rund); filter: saturate(.55) sepia(.25) contrast(.95); }
+@media (min-width: 960px) { .aussage .huelle { grid-template-columns: 1.4fr .6fr; } }
+
+/* Abschluss-Aufruf und Hinweise */
+.abschluss { background: var(--gruen-hell); text-align: center; }
+.abschluss .huelle { display: grid; gap: var(--a-20); justify-items: center; }
+.abschluss p { max-width: 52ch; color: var(--leise); }
+.nutzen { margin-top: var(--a-18); padding: var(--a-14) var(--a-18); background: var(--creme); border-left: 4px solid var(--gold); border-radius: 8px; font-size: var(--fs-15); }
+.vorteile { list-style: none; display: grid; gap: var(--a-8); margin: var(--a-4) 0 var(--a-8); font-size: var(--fs-15); }
+.vorteile a { display: inline-block; padding: var(--a-4) 0; margin: calc(var(--a-4) * -1) 0; }
+.vorteile li::before { content: "✓ "; color: var(--gruen); font-family: var(--text); font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
+
+/* Newsletter-Modul */
+.newsletter { display: grid; gap: var(--a-24); align-items: center; }
+.formular { display: grid; gap: var(--a-12); position: relative; }
+.formular label { font-weight: 600; font-size: var(--fs-15); }
+.formular input[type="email"] { padding: var(--a-14) var(--a-18); border: 1.5px solid var(--rand-eingabe); border-radius: var(--rund-pille); font: inherit; background: var(--weiss); min-width: 0; }
+.formular .zeile { display: flex; flex-wrap: wrap; gap: var(--a-10); }
+.formular .zeile input { flex: 1 1 240px; }
+.formular .hinweis, .formular .einwilligung, .formular .meldung { font-size: var(--fs-14); color: var(--leise); }
+.formular .meldung:empty { display: none; }
+/* Honigtopf gegen Spam-Bots: für Menschen unsichtbar und nicht erreichbar */
+.formular .falle { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (min-width: 960px) { .newsletter { grid-template-columns: 1fr 1fr; } }
+
+/* FAQ */
+.faq details { border-bottom: 1px solid var(--linie); padding: var(--a-20) 0; }
+.faq details:first-child { border-top: 1px solid var(--linie); }
+.faq summary { cursor: pointer; font: 600 var(--fs-18)/1.4 var(--text); list-style: none; display: flex; justify-content: space-between; gap: var(--a-16); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold-dunkel); font-size: var(--fs-24); line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin-top: var(--a-12); color: var(--leise); max-width: 62ch; }
+
+/* Kontaktmodul */
+.kanaele { display: grid; gap: var(--a-20); }
+.kanal { padding: var(--a-28); border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); box-shadow: var(--schatten-ruhe); display: grid; gap: var(--a-10); align-content: start; }
+.kanal h2, .kanal h3 { font: 500 var(--fs-26)/1.15 var(--display); }
+.kanal p { color: var(--leise); }
+@media (min-width: 720px) { .kanaele { grid-template-columns: repeat(3, 1fr); } }
+
+/* Training: Unterkategorien */
+.unterkat-gruppe { margin-top: var(--a-40); }
+.unterkat-gruppe h3 { font: 500 var(--fs-28)/1.2 var(--display); margin-bottom: var(--a-18); }
+.unterkategorien { display: grid; gap: var(--a-20); }
+.unterkat { display: grid; gap: var(--a-10); align-content: start; padding: var(--a-24); border-radius: var(--rund); background: var(--weiss); border: 1px solid var(--linie); box-shadow: var(--schatten-ruhe); transition: border-color .2s, box-shadow .2s; }
+.unterkat:hover { border-color: var(--gold); box-shadow: var(--schatten-hover); }
+.unterkat h4 { font: 600 var(--fs-20)/1.3 var(--text); color: var(--gruen); }
+.unterkat p { color: var(--leise); }
+.unterkat .schild { justify-self: start; margin-top: var(--a-4); }
+@media (min-width: 720px) { .unterkategorien { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .unterkategorien { grid-template-columns: repeat(3, 1fr); } }
+
+/* Einblenden beim Laden (nur ohne Bewegungs-Einschränkung) */
+@media (prefers-reduced-motion: no-preference) {
+  .einblenden { animation: hoch .8s cubic-bezier(.2,.7,.2,1) both; }
+  .einblenden.zwei { animation-delay: .12s; }
+  .einblenden.drei { animation-delay: .24s; }
+  @keyframes hoch { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+}

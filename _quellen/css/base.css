@@ -1,0 +1,39 @@
+/* Wuffgut – Grundlagen: Reset, Typografie-Grundwerte, Links, Fokus, Barrierefreiheit. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Sprungmarken landen unter dem fixierten Kopf, nicht dahinter */
+  scroll-padding-top: calc(var(--kopf-hoehe) + var(--a-16));
+}
+body { background: var(--creme); color: var(--tinte); font: 400 var(--fs-text)/1.7 var(--text); }
+
+/* Überschriften: Cormorant Garamond 500; Ausnahmen (Fuß, Produktkarten) stehen bei den Komponenten */
+h1, h2, h3 { color: var(--gruen); font-family: var(--display); font-weight: 500; }
+h1 em, h2 em, blockquote em { font-style: italic; font-weight: 500; }
+b, strong { font-weight: 600; }
+button { font-family: var(--text); font-weight: 600; }
+
+/* hidden gilt immer, auch bei Bausteinen mit eigener display-Angabe (z. B. .knopf) */
+[hidden] { display: none !important; }
+img, svg { display: block; max-width: 100%; height: auto; }
+/* <picture> legt sich nicht als eigene Box um das Bild; Regeln für das img gelten weiter */
+picture { display: contents; }
+
+a { color: var(--gruen); text-underline-offset: 4px; }
+a:hover { color: var(--gruen-mittel); }
+:focus-visible { outline: 3px solid var(--gold-dunkel); outline-offset: 3px; }
+main:focus { outline: none; }
+
+/* Nur für Screenreader sichtbar */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* Sprunglink zum Hauptinhalt: erscheint bei Tastaturfokus */
+.sprunglink { position: absolute; left: var(--a-12); top: -100px; z-index: 10; background: var(--creme); color: var(--gruen); font-weight: 600; padding: var(--a-10) var(--a-16); border-radius: var(--rund-klein); box-shadow: var(--schatten-knopf); }
+.sprunglink:focus { top: var(--a-12); }
+
+/* Weniger Bewegung, wenn im System eingestellt */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

@@ -1,0 +1,32 @@
+# Vorlage für Apache-Webhoster (mod_headers, mod_rewrite). Erst bei einem Hosterwechsel verwenden.
+# Zum Einsatz als Datei ".htaccess" in den Hauptordner der Seite legen.
+RewriteEngine On
+# Durchgängig HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Interne Ordner und Dateien nie ausliefern
+RewriteRule ^_ - [R=404,L]
+RewriteRule \.(md|mjs|yml)$ - [R=404,L]
+# Alte Adressen
+Redirect 301 /spielzeug-zubehoer.html /zubehoer.html
+Redirect 301 /spielzeug-1.html /zubehoer-1.html
+Redirect 301 /kauartikel-beispiel.html /kauartikel-beispiel-b.html
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|avif|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+ErrorDocument 404 /404.html
