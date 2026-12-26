@@ -8,6 +8,7 @@ import { prueferStatisch } from "./pruefen-statisch.mjs";
 import { bilderErzeugen } from "./bilder.mjs";
 import { browserStarten } from "./browser.mjs";
 import { prueferBrowser } from "./pruefen-browser.mjs";
+import { prueferBarrierefrei } from "./pruefen-barrierefrei.mjs";
 
 const arg = (n, std) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : std; };
 const schritte = (arg("schritte", "bilder,build,statisch,browser,live")).split(",");
@@ -76,10 +77,28 @@ if (schritte.includes("browser")) {
     process.exitCode = 1;
   } finally { await b.beenden(); }
 }
+if (schritte.includes("barrierefrei")) {
+  console.log("== Barrierefreiheit im Browser (" + zeit() + ")");
+  const b = await browserStarten();
+  try {
+    const e = await prueferBarrierefrei(b, { wurzel: WURZEL });
+    speichern("barrierefrei", e);
+    console.log("Ablauffehler: " + (e.ablauffehler.length ? "\n  " + e.ablauffehler.join("\n  ") : "keine"));
+    if (e.ablauffehler.length) process.exitCode = 1;
+    console.log(JSON.stringify(e.zusammenfassung));
+    console.log("Tastatur: " + (e.tastaturProbleme.length ? "\n  " + e.tastaturProbleme.join("\n  ") : "keine Probleme"));
+    console.log("Zoom: " + (e.zoomProbleme.length ? "\n  " + e.zoomProbleme.join("\n  ") : "keine Probleme"));
+    console.log("Textabstände: " + (e.textabstandProbleme.length ? "\n  " + e.textabstandProbleme.join("\n  ") : "keine Probleme"));
+    const pro = b.probleme.filter((p) => !String(p.seite).startsWith("vorher:"));
+    console.log("JS/404/CSP-Probleme: " + (pro.length ? pro.slice(0, 10).map((p) => p.seite + ": " + p.art + " " + p.text).join("\n  ") : "keine"));
+  } catch (err) { console.log("FEHLER im Barrierefreiheits-Lauf: " + (err && err.message || err)); process.exitCode = 1; }
+  finally { await b.beenden(); }
+}
 if (schritte.includes("live")) {
   console.log("== Live-Stand wuffgut.de (nur lesen)");
   const live = {};
-  for (const u of ["https://wuffgut.de/", "https://wuffgut.de/entwurf-stufe2/UEBERGABE.md", "https://wuffgut.de/entwurf-stufe2/UEBERGABE.html", "https://wuffgut.de/entwurf-stufe2/kauartikel-daten.json", "https://wuffgut.de/AGENTS.md", "http://wuffgut.de/"]) {
+  const LIVE_ADRESSEN = ["https://wuffgut.de/", "https://wuffgut.de/entwurf-stufe2/UEBERGABE.md", "https://wuffgut.de/entwurf-stufe2/UEBERGABE.html", "https://wuffgut.de/entwurf-stufe2/kauartikel-daten.json", "https://wuffgut.de/entwurf-stufe2/", "https://wuffgut.de/AGENTS.md", "https://wuffgut.de/README.md", "https://wuffgut.de/_quellen/daten/produkte.json", "https://wuffgut.de/_entwicklung/README.md", "https://wuffgut.de/_werkzeuge/build.mjs", "https://wuffgut.de/_archiv/entwurf-stufe2/kauartikel-daten.json", "https://wuffgut.de/package.json", "https://wuffgut.de/_config.yml", "https://wuffgut.de/sitemap.xml", "https://wuffgut.de/robots.txt", "http://wuffgut.de/"];
+  for (const u of LIVE_ADRESSEN) {
     try {
       const r = await fetch(u, { redirect: "manual" });
       live[u] = { status: r.status, kopfzeilen: Object.fromEntries([...r.headers].filter(([k]) => /^(strict-transport|content-security|x-frame|x-content|referrer|permissions|cache-control|location|server|age|expires)/i.test(k))) };

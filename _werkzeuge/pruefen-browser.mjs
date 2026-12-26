@@ -12,7 +12,7 @@ export const GROESSEN = [
 ];
 
 // Läuft im Browser: misst die aktuelle Ansicht
-const MESSEN = `(() => {
+export const MESSEN = `(() => {
   const vw = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;
   const ueber = [];
   if (sw > vw) for (const e of document.querySelectorAll("body *")) {
