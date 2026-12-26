@@ -46,9 +46,9 @@
   ],
   "kontakt": {
     "_hinweis": "null = noch nicht bestätigt, es erscheint der Platzhalter. Erst nach Bestätigung durch Malte eintragen. email z. B. \"info@wuffgut.de\", whatsapp als internationale Nummer ohne Leerzeichen z. B. \"4915...\", instagram als Profilname ohne @.",
-    "email": null,
+    "email": "info@wuffgut.de",
     "whatsapp": null,
-    "instagram": null
+    "instagram": "wuffgut"
   },
   "warenkorbAnzahl": 0,
   "newsletter": {

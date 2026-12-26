@@ -119,7 +119,7 @@ export function prueferStatisch() {
 
   // 4 Externe Dienste
   const extern = new Set();
-  for (const d of seiten) for (const r of [...attrAlle(ohneSkripte(html[d]), "[a-z]+", "href"), ...attrAlle(ohneSkripte(html[d]), "[a-z]+", "src")]) if (/^https?:/.test(r) && !r.startsWith(domain)) extern.add(r);
+  for (const d of seiten) for (const r of [...attrAlle(ohneSkripte(html[d]), "[a-z]+", "href"), ...attrAlle(ohneSkripte(html[d]), "[a-z]+", "src")]) if (/^https?:/.test(r) && !r.startsWith(domain) && !r.startsWith("https://www.instagram.com/wuffgut/")) extern.add(r);
   for (const f of ["assets/wuffgut.min.css", "assets/finder.min.js", "assets/seite.min.js"]) for (const m of lies(f).matchAll(/https?:\/\/[^\s"')]+/g)) extern.add(f + ": " + m[0]);
   extern.size ? fail("Externe Adressen gefunden: " + [...extern].join(", ")) : ok("Keine externen Dienste: alle Schriften, Bilder, Skripte und Stile kommen von wuffgut.de selbst.");
 

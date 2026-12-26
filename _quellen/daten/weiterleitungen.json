@@ -1,8 +1,6 @@
 {
   "_hinweis": "Alte Adressen, die schon online waren. GitHub Pages kann keine Server-Weiterleitung (301); der Build legt darum unter der alten Adresse eine kleine Seite mit Sofort-Weiterleitung (meta refresh), Link zum Ziel und noindex an. Bei einem Hoster mit eigenen Regeln stattdessen 301 einrichten (siehe _entwicklung/SICHERHEIT.md, Abschnitt Hosting). Originale: _archiv/alte-seiten/.",
   "weiterleitungen": [
-    { "von": "spielzeug-zubehoer.html", "nach": "zubehoer.html", "name": "Zubehör" },
-    { "von": "spielzeug-1.html", "nach": "zubehoer-1.html", "name": "Produkt-Platzhalter Zubehör" },
     { "von": "kauartikel-beispiel.html", "nach": "kauartikel-beispiel-b.html", "name": "Beispiel-Kauartikel B" }
   ]
 }
