@@ -1,5 +1,7 @@
 # Shop-Vorbereitung (P9)
 
+Aktuelle Festlegung (27.12.2026): Shopify führt Produkte, Preise, Varianten und Bestände, die Seite bleibt Frontend. Details und Metafeld-Zuordnung: SHOPIFY-ANBINDUNG.md. Der Lader ist jetzt der Adapter `produkt-quelle.js`.
+
 Die Seite bleibt eine Vorschau. Vorbereitet ist das Gerüst, damit der Shop später ohne Neuentwicklung andockt. Nichts davon simuliert Bestellungen oder Zahlungen.
 
 | Baustein | Stand jetzt | Später ergänzen |

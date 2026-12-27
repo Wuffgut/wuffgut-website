@@ -114,7 +114,7 @@ function jsMinimieren(js) {
 function assetsBauen() {
   const css = CSS_REIHENFOLGE.map((n) => lies(`_quellen/css/${n}.css`)).join("\n");
   const cssMin = "/* Wuffgut – erzeugt aus _quellen/css (lesbare Fassung dort) */\n" + cssMinimieren(css) + "\n";
-  const finder = jsMinimieren(lies("_quellen/js/finder-logik.js") + "\n" + lies("_quellen/js/finder.js")) + "\n";
+  const finder = jsMinimieren(lies("_quellen/js/finder-logik.js") + "\n" + lies("_quellen/js/produkt-quelle.js") + "\n" + lies("_quellen/js/finder.js")) + "\n";
   const seite = jsMinimieren(lies("_quellen/js/seite.js")) + "\n";
   schreib("assets/wuffgut.min.css", cssMin);
   schreib("assets/finder.min.js", finder);
@@ -243,9 +243,13 @@ const KOMPONENTEN = {
       produkte: kau.map((p) => ({ id: p.id, status: p.status, name: p.name, url: p.url, bilder: p.bilder, hundegroessen: p.hundegroessen, kaudauer: p.kaudauer, haerte: p.haerte, zahnreinigung: p.zahnreinigung }))
     };
     const json = JSON.stringify(oeffentlich).replace(/</g, "\\u003c");
+    const sk = liesJson("_quellen/daten/shop-konfiguration.json");
+    /* nur Schalter und Metafeld-Zuordnung, nie Zugangsdaten */
+    const shopKonfig = JSON.stringify({ quelle: sk.quelle, shopify: { aktiv: sk.shopify.aktiv, metafelder: sk.shopify.metafelder } }).replace(/</g, "\\u003c");
     return `<h2 class="sr">Passende Kauartikel</h2>
   <div class="raster" id="liste">${kau.map((p) => finderKarte(p, c.daten)).join("")}</div>
-  <script type="application/json" id="produktdaten">${json}</script>`;
+  <script type="application/json" id="produktdaten">${json}</script>
+  <script type="application/json" id="shop-konfiguration">${shopKonfig}</script>`;
   }
 };
 

@@ -1,6 +1,6 @@
 /* Wuffgut – Kauartikel-Finder im Browser.
    Daten: <script type="application/json" id="produktdaten"> (vom Build aus _quellen/daten/produkte.json erzeugt).
-   Später kann dieselbe Struktur von einer Shop-Schnittstelle kommen; dann nur ladeDaten() austauschen.
+   Später kann dieselbe Struktur von einer Shop-Schnittstelle kommen; dann nur die Quelle in produkt-quelle.js umstellen.
    Karten werden mit createElement/textContent gebaut (kein innerHTML), jede Angabe wird vorher geprüft.
    Filterzustand steht in der Adresse (?groesse=…&dauer=…&haerte=…), Zurück/Vor im Browser stellt ihn wieder her. */
 (function () {
@@ -16,13 +16,8 @@
   var SCHILD = { beispiel: "Beispiel", platzhalter: "Platzhalter", vorschau: "Vorschau" };
   var ZEILEN = [["kaudauer", "Kaudauer"], ["haerte", "Härtegrad"], ["zahnreinigung", "Zahnreinigung"]];
 
-  function ladeDaten() {
-    var el = document.getElementById("produktdaten");
-    if (!el) return null;
-    try { return JSON.parse(el.textContent); } catch (e) { return null; }
-  }
-
-  var daten = ladeDaten();
+  var Q = window.WuffgutProduktQuelle;
+  var daten = Q ? Q.ladeDaten() : null; /* Datenquelle: siehe produkt-quelle.js */
   if (!daten || !Array.isArray(daten.produkte)) return; /* die vorab erzeugten Karten bleiben stehen */
   var groessenNamen = daten.hundegroessen || {};
   var produkte = daten.produkte.filter(function (p) {

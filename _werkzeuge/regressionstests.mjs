@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 import { WURZEL, ladeFinderLogik } from "./build.mjs";
 
@@ -368,8 +369,46 @@ async function testSeitenUndGroessen(b, url) {
 
 // ---------------------------------------------------------------- Ablauf
 const zusatz = {};
+// ---------------------------------------------------------------- 12 Shop-Adapter (Shopify vorbereitet, aus)
+function testShopAdapter() {
+  gruppe("12 Shop-Adapter");
+  const sk = JSON.parse(lies("_quellen/daten/shop-konfiguration.json"));
+  pruefe("Shopify ist ausgeschaltet, Quelle ist die JSON-Testquelle", sk.quelle === "json" && sk.shopify.aktiv === false);
+  pruefe("Keine Zugangsdaten in der Konfiguration", sk.shopify.storefrontToken === null && sk.shopify.shopDomain === null);
+  pruefe("Preis, Verfügbarkeit, Bestand, Varianten sind Shopify-führend", ["preis", "verfuegbarkeit", "lagerbestand", "varianten"].every((f) => sk.shopify.fuehrend.includes(f)));
+  const produkte = JSON.parse(lies("_quellen/daten/produkte.json")).produkte.filter((p) => p.typ === "kauartikel");
+  pruefe("Testdaten enthalten keine echten Preise oder Bestände", produkte.every((p) => p.preis === null && p.lagerbestand === null), "Preis oder Bestand in produkte.json gesetzt");
+  const ctx = { console, document: { getElementById: () => null } };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(lies("_quellen/js/produkt-quelle.js"), ctx);
+  const Q = ctx.WuffgutProduktQuelle;
+  pruefe("Adapter ist vorhanden", !!Q && typeof Q.vonShopify === "function");
+  const F = ladeFinderLogik();
+  const node = {
+    handle: "test-kauartikel", title: "Testartikel", description: "Nur Testdaten", productType: "kauspass",
+    featuredImage: null,
+    variants: { nodes: [{ id: "v1", title: "Standard", sku: "T-1", availableForSale: true, quantityAvailable: 3, price: { amount: "0.00", currencyCode: "EUR" } }] },
+    metafields: [
+      { namespace: "wuffgut", key: "hundegroessen", value: "[\"klein\",\"mittel\"]" },
+      { namespace: "wuffgut", key: "kaudauer", value: "4" },
+      { namespace: "wuffgut", key: "haerte", value: "2" },
+      { namespace: "wuffgut", key: "zahnreinigung", value: "3" }, null
+    ]
+  };
+  const p = Q.vonShopify(node, sk);
+  const fehler = F.pruefeProdukt(p);
+  pruefe("Shopify-Testknoten ergibt gültiges Produktmodell wie die JSON-Daten", fehler.length === 0, fehler.join(", "));
+  const ungueltig = Q.vonShopify({ ...node, metafields: [{ namespace: "wuffgut", key: "kaudauer", value: "9" }] }, sk);
+  pruefe("Ungültiger Metafeld-Wert wird null, nichts wird erfunden; fehlendes Feld wird vom Finder abgewiesen", ungueltig.kaudauer === null && F.pruefeProdukt(ungueltig).length > 0);
+  pruefe("Metafelder werden richtig übersetzt", p.kaudauer === 4 && p.haerte === 2 && p.zahnreinigung === 3 && p.hundegroessen.join() === "klein,mittel", JSON.stringify(p));
+  pruefe("Preis und Verfügbarkeit kommen aus den Shopify-Varianten", p.verfuegbarkeit === "lieferbar" && p.varianten.length === 1 && p.preis.waehrung === "EUR");
+  const seite = lies("kauartikel-finder.html");
+  pruefe("Gebaute Finder-Seite bettet nur Schalter ein, keinen Token", seite.includes('id="shop-konfiguration"') && !/storefrontToken|shpat_|X-Shopify-Storefront/.test(seite));
+  pruefe("Ausgelieferter Finder-Code enthält den Adapter", lies("assets/finder.min.js").includes("WuffgutProduktQuelle"));
+}
+
 try {
-  testBuildHistorie(); testAlteAdressen(); testFinderLogik(); testParameterliste(); testKontakt(); testPlatzhalter();
+  testBuildHistorie(); testAlteAdressen(); testFinderLogik(); testParameterliste(); testKontakt(); testPlatzhalter(); testShopAdapter();
   if (!ohneBrowser) {
     const { browserStarten, server } = await import("./browser.mjs");
     const F = ladeFinderLogik();

@@ -1,0 +1,27 @@
+{
+  "_hinweis": "Einstellungen der Produktdatenquelle. Aktuell liefert nur die JSON-Testquelle (_quellen/daten/produkte.json) Daten. Shopify ist vorbereitet, aber AUS. Hier stehen keine Zugangsdaten: Der Storefront-Zugangstoken ist ein öffentlicher, nur lesender Token und wird erst beim Shopstart von Malte eingetragen. Admin-Schlüssel gehören nie in diese Datei oder ins Frontend.",
+  "schemaVersion": 1,
+  "quelle": "json",
+  "json": { "rolle": "entwicklungs-und-testdaten" },
+  "shopify": {
+    "aktiv": false,
+    "shopDomain": null,
+    "storefrontApiVersion": null,
+    "storefrontToken": null,
+    "fuehrend": ["preis", "verfuegbarkeit", "lagerbestand", "varianten", "name", "beschreibung", "bilder", "artikelnummer"],
+    "metafelder": {
+      "namespace": "wuffgut",
+      "felder": {
+        "hundegroessen": { "key": "hundegroessen", "typ": "list.single_line_text_field", "werte": ["klein", "mittel", "gross"] },
+        "kaudauer": { "key": "kaudauer", "typ": "number_integer", "bereich": [1, 5] },
+        "haerte": { "key": "haerte", "typ": "number_integer", "bereich": [1, 5] },
+        "zahnreinigung": { "key": "zahnreinigung", "typ": "number_integer", "bereich": [1, 5] },
+        "proteinquelle": { "key": "proteinquelle", "typ": "single_line_text_field" },
+        "allergene": { "key": "allergene", "typ": "list.single_line_text_field" },
+        "material": { "key": "material", "typ": "single_line_text_field" },
+        "inhaltsstoffe": { "key": "inhaltsstoffe", "typ": "multi_line_text_field" },
+        "sicherheitshinweise": { "key": "sicherheitshinweise", "typ": "multi_line_text_field" }
+      }
+    }
+  }
+}
