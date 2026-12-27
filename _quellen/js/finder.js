@@ -45,10 +45,10 @@
     return s;
   }
 
-  function karte(p) {
+  function karte(p, f) {
     var mitLink = typeof p.url === "string" && p.url.length > 0;
     var k = el(mitLink ? "a" : "div", "produkt");
-    if (mitLink) k.setAttribute("href", p.url);
+    if (mitLink) k.setAttribute("href", p.url + F.filterAlsQuery(f || {})); /* Filter reisen mit, damit \"Zurück zum Finder\" sie wiederherstellt */
     k.setAttribute("data-id", p.id);
 
     var foto = el("div", "foto");
@@ -115,11 +115,15 @@
     box.appendChild(el("p", null, "Dazu haben wir gerade nichts. Ändere einen Filter."));
     var alt = F.alternativen(produkte, f);
     if (alt.length) {
-      box.appendChild(el("p", "leise", "So gibt es Treffer:"));
+      var gelockert = alt.some(function (a) { return a.groesseGelockert; });
+      box.appendChild(el("p", "leise", gelockert
+        ? "Für diese Hundegröße finden wir nichts. Mit einer anderen Größe gibt es Treffer:"
+        : "So gibt es Treffer (deine Hundegröße bleibt, falls du sie gewählt hast):"));
       var ul = el("ul");
       alt.forEach(function (a) {
         var li = el("li");
-        var b = el("button", "knopf leise", "Ohne " + NAMEN[a.ohne] + " „" + beschriftung(a.ohne, (f[a.ohne])) + "“ (" + a.treffer + (a.treffer === 1 ? " Artikel)" : " Artikel)"));
+        var teile = a.ohne.map(function (k) { return NAMEN[k] + " „" + beschriftung(k, f[k]) + "“"; });
+        var b = el("button", "knopf leise", "Ohne " + teile.join(" und ") + " (" + a.treffer + (a.treffer === 1 ? " Artikel)" : " Artikel)"));
         b.type = "button";
         b.addEventListener("click", function () { anwenden(a.filter, true); });
         li.appendChild(b);
@@ -133,7 +137,7 @@
   function zeigen(f) {
     var treffer = F.filtern(produkte, f);
     while (liste.firstChild) liste.removeChild(liste.firstChild);
-    if (treffer.length) treffer.forEach(function (p) { liste.appendChild(karte(p)); });
+    if (treffer.length) treffer.forEach(function (p) { liste.appendChild(karte(p, f)); });
     else liste.appendChild(leer(f));
     zaehler.textContent = treffer.length + " von " + produkte.length + (produkte.length === 1 ? " Artikel" : " Artikeln");
     if (zurueck) zurueck.hidden = !(f.groesse || f.dauer || f.haerte);

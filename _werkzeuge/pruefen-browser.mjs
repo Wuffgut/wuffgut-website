@@ -115,6 +115,8 @@ export function vergleichen(vorher, nachher) {
   return { elementeVorher: vorher.out.length, elementeNachher: nachher.out.length, zugeordnet: paare.length, stilGleich: gleich, lageVerschoben: lage, hoeheVorher: vorher.hoehe, hoeheNachher: nachher.hoehe, geaenderteEigenschaften: stil, beispiele };
 }
 
+const anfrage = (f) => { const t = Object.entries(f).filter(([, v]) => v).map(([k, v]) => k + "=" + encodeURIComponent(v)); return t.length ? "?" + t.join("&") : ""; };
+
 export async function prueferBrowser(b, { neuWurzel, vorherWurzel, seiten, weiterleitungen = [], berichtOrdner, log = console.log }) {
   // Ein Schritt, der scheitert, bricht den Lauf nicht ab: der Fehler wird festgehalten, der Rest läuft weiter.
   const ablauffehler = [];
@@ -164,7 +166,7 @@ export async function prueferBrowser(b, { neuWurzel, vorherWurzel, seiten, weite
         const soll = WuffgutFinder.filtern(daten, f).map(p => p.id);
         return { karten, soll, zaehler: document.getElementById("zaehler").textContent, url: location.search, leer: !!document.querySelector(".finder-leer"), vorschlaege: [...document.querySelectorAll(".finder-leer button")].map(x => x.textContent), zuruecksetzenSichtbar: !document.getElementById("filter-zuruecksetzen").hidden };
       })()`);
-      const ok = JSON.stringify(r.karten.map((k) => k.id)) === JSON.stringify(r.soll) && r.karten.every((k) => k.href === `kauartikel-beispiel-${k.id.split("-")[1]}.html`);
+      const ok = JSON.stringify(r.karten.map((k) => k.id)) === JSON.stringify(r.soll) && r.karten.every((k) => k.href === `kauartikel-beispiel-${k.id.split("-")[1]}.html` + anfrage(f));
       F.faelle.push({ filter: f, ok, treffer: r.karten.length, zaehler: r.zaehler, url: r.url, leer: r.leer, vorschlaege: r.vorschlaege });
       if (!ok) F.fehler.push(`Kombination ${JSON.stringify(f)}: Karten ${r.karten.map((k) => k.id)} statt ${r.soll}`);
       const aktiv = !!(f.groesse || f.dauer || f.haerte);

@@ -34,3 +34,23 @@
     if (meldung) meldung.textContent = "Einen Moment, die Anmeldung wird gesendet …";
   });
 })();
+
+/* Finder-Filter auf Produktseiten: Kommt jemand mit ?groesse=…&dauer=…&haerte=… aus dem Kauartikel-Finder,
+   tragen alle Links zurück zum Finder (Zurück-Knopf, Brotkrumen, Aufrufe) dieselben Filter. So bleibt der
+   Zustand auch bei den eigenen Knöpfen erhalten (der Browser-Zurück-Knopf stellt ihn ohnehin selbst wieder her).
+   Nur bekannte Werte werden übernommen; die Liste muss zu FILTER in finder-logik.js passen (wird automatisch geprüft). */
+(function () {
+  "use strict";
+  var ERLAUBT = { groesse: ["klein", "mittel", "gross"], dauer: ["kurz", "mittel", "lang"], haerte: ["weich", "mittel", "hart"] };
+  var params;
+  try { params = new URLSearchParams(location.search); } catch (e) { return; }
+  var teile = [];
+  Object.keys(ERLAUBT).forEach(function (k) {
+    var w = params.get(k);
+    if (w && ERLAUBT[k].indexOf(w) >= 0) teile.push(k + "=" + encodeURIComponent(w));
+  });
+  if (!teile.length) return;
+  var query = "?" + teile.join("&");
+  var links = document.querySelectorAll('a[href="kauartikel-finder.html"]');
+  for (var i = 0; i < links.length; i++) links[i].setAttribute("href", "kauartikel-finder.html" + query);
+})();

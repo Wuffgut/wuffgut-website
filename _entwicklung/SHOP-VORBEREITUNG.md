@@ -9,7 +9,7 @@ Die Seite bleibt eine Vorschau. Vorbereitet ist das Gerüst, damit der Shop spä
 | Lagerbestand | Feld `lagerbestand`, `verfuegbarkeit` | Anzeige „lieferbar / ausverkauft“; strukturierte Daten nutzen `verfuegbarkeit` |
 | Dynamische Preise | Feld `preis` {betrag, waehrung}; Anzeige formatiert „12,90 €“ | Preise aus dem Shop laden; Hinweis zu Umsatzsteuer/Versand (Text von Fachleuten) |
 | Grundpreise | Feld `grundpreis`, Zeile „Grundpreis“ in den Eckdaten | Pflichtangabe nach Preisangabenverordnung, Werte aus dem Shop |
-| Filter | Kauartikel-Finder mit Logik ohne DOM, URL-Zustand | weitere Filter (Material, Allergene) über dieselbe Logik |
+| Filter | Kauartikel-Finder mit Logik ohne DOM, URL-Zustand, Filter reisen zur Produktseite und zurück | weitere Filter (Material, Allergene) über dieselbe Logik |
 | Suche | – | clientseitig über die Produktdaten oder Shop-Suche |
 | Warenkorb | Seite `warenkorb.html` als Platzhalter; Anzeige `Warenkorb (<span data-korb-anzahl>0</span>)` im Kopf | Shopify Cart API; Zahl über `data-korb-anzahl` setzen |
 | Gutscheine, Rabattaktionen | – | im Shop-System, nicht selbst bauen |
@@ -38,10 +38,10 @@ Die Seite bleibt eine Vorschau. Vorbereitet ist das Gerüst, damit der Shop spä
 ## Vor dem Shopstart (Technik)
 
 1. Rechtstexte von Fachleuten bzw. Rechtstexte-Dienst einsetzen (Impressum, Datenschutz, AGB, Widerruf, Versand) – die Seiten sind technisch vorbereitet.
-2. Kontaktangaben nach Bestätigung in `site.json` eintragen (siehe ENTSCHEIDUNGEN.md).
+2. Noch offen: WhatsApp-Nummer nach Bestätigung in `site.json` (`kontakt.whatsapp`) eintragen; E-Mail und Instagram sind eingetragen (siehe ENTSCHEIDUNGEN.md).
 3. CSP gezielt für Shop, Zahlung, Newsletter erweitern (SICHERHEIT.md).
 4. Platzhalter-Produkte durch echte ersetzen (`status: "aktiv"`), Beispiel-Kauartikel löschen oder ersetzen.
 5. Sitemap und robots.txt prüfen (der Build erzeugt beide), in der Search Console einreichen.
 6. Hinweisband „Vorschau“ in `site.json` ändern oder `band` auf allen Seiten abschalten.
-7. `node _werkzeuge/pruefen.mjs` laufen lassen, Lighthouse im Browser (Chrome/Edge DevTools) messen.
+7. `node _werkzeuge/pruefen.mjs` laufen lassen und `node _werkzeuge/lighthouse.mjs` (misst gegen den lokalen Server; die Live-Seite nach dem Veröffentlichen zusätzlich in Chrome/Edge DevTools messen, weil Hosting und Header dort anders sind).
 8. Hosting-Header (HSTS usw.) prüfen; auf GitHub Pages nicht möglich, ggf. Hosterwechsel (Vorlagen liegen bereit).

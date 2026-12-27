@@ -1,6 +1,50 @@
 {
   "_hinweis": "Alte Adressen, die schon online waren. GitHub Pages kann keine Server-Weiterleitung (301); der Build legt darum unter der alten Adresse eine kleine Seite mit Sofort-Weiterleitung (meta refresh), Link zum Ziel und noindex an. Bei einem Hoster mit eigenen Regeln stattdessen 301 einrichten (siehe _entwicklung/SICHERHEIT.md, Abschnitt Hosting). Originale: _archiv/alte-seiten/.",
   "weiterleitungen": [
-    { "von": "kauartikel-beispiel.html", "nach": "kauartikel-beispiel-b.html", "name": "Beispiel-Kauartikel B" }
+    {
+      "von": "kauartikel-beispiel.html",
+      "nach": "kauartikel-beispiel-b.html",
+      "name": "Beispiel-Kauartikel B"
+    },
+    {
+      "von": "kauspass-2.html",
+      "nach": "kauspass.html",
+      "name": "Kauspaß"
+    },
+    {
+      "von": "pflege-2.html",
+      "nach": "pflege.html",
+      "name": "Pflege"
+    },
+    {
+      "von": "spielzeug-1.html",
+      "nach": "zubehoer.html",
+      "name": "Zubehör"
+    },
+    {
+      "von": "spielzeug-2.html",
+      "nach": "zubehoer.html",
+      "name": "Zubehör"
+    },
+    {
+      "von": "spielzeug-zubehoer.html",
+      "nach": "zubehoer.html",
+      "name": "Zubehör"
+    },
+    {
+      "von": "training-2.html",
+      "nach": "training.html",
+      "name": "Training"
+    },
+    {
+      "von": "trockenfutter-2.html",
+      "nach": "trockenfutter.html",
+      "name": "Trockenfutter"
+    },
+    {
+      "von": "zubehoer-2.html",
+      "nach": "zubehoer.html",
+      "name": "Zubehör"
+    }
   ]
 }

@@ -21,9 +21,9 @@ GitHub Pages liefert feste Header. Diese Schutzmaßnahmen lassen sich dort **nic
 - `X-Frame-Options` bzw. CSP `frame-ancestors` (Schutz vor Einbettung, „Clickjacking“)
 - `Permissions-Policy`
 - eigene Cache-Regeln (GitHub Pages: `max-age=600`)
-- echte 301-Weiterleitungen (deshalb Weiterleitungsseiten mit `meta refresh`)
+- echte 301-Weiterleitungen (deshalb Weiterleitungsseiten mit `meta refresh`, aktuell 9 alte Adressen: siehe `_quellen/daten/weiterleitungen.json`)
 
-Auf GitHub Pages bleibt: in den Repository-Einstellungen unter Pages „Enforce HTTPS“ einschalten (durchgängig HTTPS). Ob es aktiv ist, zeigt `node _werkzeuge/pruefen.mjs --schritte live` (http:// muss auf https:// umleiten).
+Auf GitHub Pages bleibt: in den Repository-Einstellungen unter Pages „Enforce HTTPS“ einschalten (durchgängig HTTPS). Ob es aktiv ist, zeigt `node _werkzeuge/pruefen.mjs --schritte live` (http:// muss auf https:// umleiten; Abfrage vom 27.12.2026: http://wuffgut.de/ antwortet mit 301 auf https).
 
 ## Vorlagen für einen späteren Hoster mit eigenen Headern
 
@@ -60,7 +60,7 @@ Was der Dienst selbst leisten muss (nicht im Frontend lösbar): serverseitige Pr
 
 Diese Adressen müssen 404 liefern:
 
-- https://wuffgut.de/entwurf-stufe2/UEBERGABE.md (war vorher öffentlich erreichbar, Ordner ist jetzt entfernt)
+- https://wuffgut.de/entwurf-stufe2/UEBERGABE.md (der Ordner `entwurf-stufe2` ist aus dem Hauptordner entfernt, die Übergabe liegt in `_entwicklung/archiv/`). Die Live-Abfrage vom 27.12.2026 lieferte für `entwurf-stufe2/` und die Dateien darin bereits 404; ob sie früher erreichbar waren, ist nicht belegt.
 - https://wuffgut.de/_quellen/daten/produkte.json
 - https://wuffgut.de/_entwicklung/README.md
 - https://wuffgut.de/AGENTS.md

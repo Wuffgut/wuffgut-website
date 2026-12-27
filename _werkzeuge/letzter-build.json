@@ -143,14 +143,62 @@
     {
       "datei": "kauartikel-beispiel.html",
       "index": false,
-      "titel": "Umgezogen: Beispiel-Kauartikel B · Wuffgut",
+      "titel": "Umgezogen: kauartikel-beispiel → Beispiel-Kauartikel B · Wuffgut",
       "weiterleitung": "kauartikel-beispiel-b.html"
+    },
+    {
+      "datei": "kauspass-2.html",
+      "index": false,
+      "titel": "Umgezogen: kauspass-2 → Kauspaß · Wuffgut",
+      "weiterleitung": "kauspass.html"
+    },
+    {
+      "datei": "pflege-2.html",
+      "index": false,
+      "titel": "Umgezogen: pflege-2 → Pflege · Wuffgut",
+      "weiterleitung": "pflege.html"
+    },
+    {
+      "datei": "spielzeug-1.html",
+      "index": false,
+      "titel": "Umgezogen: spielzeug-1 → Zubehör · Wuffgut",
+      "weiterleitung": "zubehoer.html"
+    },
+    {
+      "datei": "spielzeug-2.html",
+      "index": false,
+      "titel": "Umgezogen: spielzeug-2 → Zubehör · Wuffgut",
+      "weiterleitung": "zubehoer.html"
+    },
+    {
+      "datei": "spielzeug-zubehoer.html",
+      "index": false,
+      "titel": "Umgezogen: spielzeug-zubehoer → Zubehör · Wuffgut",
+      "weiterleitung": "zubehoer.html"
+    },
+    {
+      "datei": "training-2.html",
+      "index": false,
+      "titel": "Umgezogen: training-2 → Training · Wuffgut",
+      "weiterleitung": "training.html"
+    },
+    {
+      "datei": "trockenfutter-2.html",
+      "index": false,
+      "titel": "Umgezogen: trockenfutter-2 → Trockenfutter · Wuffgut",
+      "weiterleitung": "trockenfutter.html"
+    },
+    {
+      "datei": "zubehoer-2.html",
+      "index": false,
+      "titel": "Umgezogen: zubehoer-2 → Zubehör · Wuffgut",
+      "weiterleitung": "zubehoer.html"
     }
   ],
   "assets": {
-    "css": "bfc9d32030",
-    "finder": "453c5b6131",
-    "seite": "71365e2434"
+    "css": "cd3f229838",
+    "finder": "4beb9921aa",
+    "seite": "d302022932"
   },
   "sitemap": [
     "https://wuffgut.de/",

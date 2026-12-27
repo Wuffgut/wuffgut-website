@@ -19,6 +19,12 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 # Weiterleitungen (Netlify: in eine Datei _redirects übernehmen)
+# /kauartikel-beispiel.html  /kauartikel-beispiel-b.html  301
+# /kauspass-2.html  /kauspass.html  301
+# /pflege-2.html  /pflege.html  301
+# /spielzeug-1.html  /zubehoer.html  301
+# /spielzeug-2.html  /zubehoer.html  301
 # /spielzeug-zubehoer.html  /zubehoer.html  301
-# /spielzeug-1.html         /zubehoer-1.html  301
-# /kauartikel-beispiel.html /kauartikel-beispiel-b.html  301
+# /training-2.html  /training.html  301
+# /trockenfutter-2.html  /trockenfutter.html  301
+# /zubehoer-2.html  /zubehoer.html  301

@@ -68,17 +68,53 @@
 
   function filtern(produkte, f) { return produkte.filter(function (p) { return passt(p, f); }); }
 
-  /* Bei null Treffern: Welche einzelne Lockerung bringt Treffer? */
+  /* Bei null Treffern: Welche Lockerungen bringen Treffer?
+     Regeln:
+     - Zuerst die kleinste Zahl an Lockerungen (erst einzelne, dann Paare ...).
+     - Die Hundegröße bleibt erhalten, solange irgendeine Lockerung ohne sie Treffer bringt; ein Artikel,
+       der für die gewählte Größe nicht passt, wird so nie vorgeschlagen.
+     - Nur wenn es ohne Größenlockerung nichts gibt, kommen Vorschläge, die auch die Größe freigeben
+       (mit "groesseGelockert": true, damit die Seite das offen sagen kann).
+     - Alle Filter auf einmal zu lösen ist nur die letzte Möglichkeit, wenn keine Teilmenge Treffer bringt.
+     Ergebnis: Liste von { ohne: [Filternamen], filter, treffer, groesseGelockert }. */
+  function teilmengen(liste) {
+    var alle = [];
+    for (var maske = 1; maske < (1 << liste.length); maske++) {
+      var t = [];
+      for (var i = 0; i < liste.length; i++) if (maske & (1 << i)) t.push(liste[i]);
+      alle.push(t);
+    }
+    return alle.sort(function (a, b) { return a.length - b.length; });
+  }
+
   function alternativen(produkte, f) {
-    var vorschlaege = [];
-    Object.keys(FILTER).forEach(function (k) {
-      if (!f[k]) return;
-      var locker = { groesse: f.groesse, dauer: f.dauer, haerte: f.haerte };
-      locker[k] = "";
-      var n = filtern(produkte, locker).length;
-      if (n > 0) vorschlaege.push({ ohne: k, filter: locker, treffer: n });
-    });
-    return vorschlaege;
+    var aktiv = Object.keys(FILTER).filter(function (k) { return f[k]; });
+    var kandidaten = teilmengen(aktiv).filter(function (t) { return aktiv.length === 1 || t.length < aktiv.length; });
+    function suche(mitGroesse) {
+      for (var n = 1; n <= aktiv.length; n++) {
+        var treffer = [];
+        kandidaten.forEach(function (t) {
+          if (t.length !== n || (t.indexOf("groesse") >= 0) !== mitGroesse) return;
+          var locker = { groesse: f.groesse, dauer: f.dauer, haerte: f.haerte };
+          t.forEach(function (k) { locker[k] = ""; });
+          var anzahl = filtern(produkte, locker).length;
+          if (anzahl > 0) treffer.push({ ohne: t, filter: locker, treffer: anzahl, groesseGelockert: mitGroesse });
+        });
+        if (treffer.length) return treffer;
+      }
+      return [];
+    }
+    var erhalten = suche(false);
+    if (erhalten.length) return erhalten;
+    var gelockert = suche(true);
+    if (gelockert.length) return gelockert;
+    /* Letzte Möglichkeit: alle gesetzten Filter lösen (nur wenn mindestens zwei aktiv sind und keine Teilmenge hilft) */
+    if (aktiv.length > 1) {
+      var alle = { groesse: "", dauer: "", haerte: "" };
+      var n = filtern(produkte, alle).length;
+      if (n > 0) return [{ ohne: aktiv, filter: alle, treffer: n, groesseGelockert: aktiv.indexOf("groesse") >= 0 }];
+    }
+    return [];
   }
 
   wurzel.WuffgutFinder = {

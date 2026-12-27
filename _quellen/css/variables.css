@@ -12,7 +12,7 @@
   --gruen-mittel: #2F6B4A;
   --gruen-hell: #E7EEE4;
   --gold: #A68B5B;
-  --gold-hover: #8D7548;
+  --gold-hover: #5F4B2A; /* Hover für Knöpfe mit weißer Schrift auf dunklem Gold: dunkler als --gold-dunkel */
   --gold-hell: #CDB88C;
   --gold-dunkel: #7A6238;
   --tinte: #1F2E25;

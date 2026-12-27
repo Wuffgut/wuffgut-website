@@ -437,6 +437,14 @@ ${["kaudauer", "haerte", "zahnreinigung"].map(zeile).join("\n")}
   return { titel, beschreibung, index: p.status === "aktiv", nav: k.id, brotkrumen: krumen, produkt: p, inhalt };
 }
 
+// ---------------------------------------------------------------- Build-Historie
+const HISTORIE = "_werkzeuge/build-historie.json";
+const hash256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
+function ladeHistorie() {
+  try { const h = liesJson(HISTORIE); if (h && typeof h.dateien === "object") return h; } catch { /* erster Build: keine Historie, also wird nichts entfernt */ }
+  return { dateien: {} };
+}
+
 // ---------------------------------------------------------------- Hauptablauf
 export function bauen({ still = false } = {}) {
   const log = (s) => { if (!still) console.log(s); };
@@ -451,7 +459,9 @@ export function bauen({ still = false } = {}) {
   const v = assetsBauen();
   const varianten = variantenListe();
   const erzeugt = [];
+  const erzeugtHash = {};
   const seiten = [];
+  const historie = ladeHistorie();
 
   const ausgeben = (datei, meta, inhalt) => {
     const basis = datei === "404.html" ? "/" : "";
@@ -460,6 +470,7 @@ export function bauen({ still = false } = {}) {
     html = bilderVeredeln(html, varianten, basis);
     schreib(datei, html);
     erzeugt.push(datei);
+    erzeugtHash[datei] = hash256(html);
     seiten.push({ datei, index: meta.index !== false, titel: meta.titel, ...(meta.weiterleitung ? { weiterleitung: meta.weiterleitung } : {}) });
   };
 
@@ -477,15 +488,29 @@ export function bauen({ still = false } = {}) {
     ausgeben(p.url, s, s.inhalt);
   }
   for (const w of weiterleitungen) {
-    ausgeben(w.von, { titel: `Umgezogen: ${w.name} · Wuffgut`, beschreibung: `Diese Seite ist umgezogen. Neue Adresse: ${w.nach}.`, index: false, weiterleitung: w.nach },
+    ausgeben(w.von, { titel: `Umgezogen: ${w.von.replace(/\.html$/, "")} → ${w.name} · Wuffgut`, beschreibung: `Die Seite ${w.von} ist umgezogen. Neue Adresse: ${w.nach}.`, index: false, weiterleitung: w.nach },
       `<section class="abschnitt"><div class="huelle text"><h1 class="seite">Diese Seite ist umgezogen</h1><p class="mt-16">Du wirst gleich weitergeleitet. Falls nicht: <a href="${esc(w.nach)}">${esc(w.name)}</a>.</p></div></section>`);
   }
 
-  // Alte, nicht mehr erzeugte HTML-Dateien im Hauptordner entfernen (Originale liegen im Archiv und in Git)
-  for (const d of fs.readdirSync(WURZEL).filter((x) => x.endsWith(".html") && !erzeugt.includes(x))) {
-    fs.unlinkSync(path.join(WURZEL, d));
-    log("entfernt (nicht mehr Teil der Seite): " + d);
+  // Aufräumen: NUR Dateien entfernen, die ein früherer Build nachweislich selbst erzeugt hat (Eintrag in
+  // _werkzeuge/build-historie.json) und die seitdem nicht von Hand verändert wurden (gleicher Inhalts-Hash).
+  // Alles andere (manuell angelegte oder geänderte HTML-Dateien, unbekannte Dateien) bleibt unberührt.
+  const behalten = [];
+  for (const [d, h] of Object.entries(historie.dateien)) {
+    if (erzeugt.includes(d)) continue;
+    const pfad = path.join(WURZEL, d);
+    if (!fs.existsSync(pfad)) continue;
+    if (hash256(fs.readFileSync(pfad, "utf8")) === h) {
+      fs.unlinkSync(pfad);
+      log("entfernt (früher vom Build erzeugt, nicht mehr Teil der Seite): " + d);
+    } else {
+      behalten.push(d);
+      log("BEHALTEN (früher erzeugt, aber von Hand verändert): " + d);
+    }
   }
+  const unbekannt = fs.readdirSync(WURZEL).filter((x) => x.endsWith(".html") && !erzeugt.includes(x) && !(x in historie.dateien));
+  for (const d of unbekannt) log("unverändert gelassen (nicht vom Build erzeugt): " + d);
+  schreib(HISTORIE, JSON.stringify({ _hinweis: "Vom Build erzeugte HTML-Dateien mit Inhalts-Hash. Nur diese darf der Build später entfernen, wenn sie nicht mehr erzeugt werden und unverändert sind. Nicht von Hand bearbeiten.", dateien: Object.fromEntries(Object.entries({ ...Object.fromEntries(behalten.map((d) => [d, historie.dateien[d]])), ...erzeugtHash }).sort(([a], [b]) => a.localeCompare(b))) }, null, 2) + "\n");
 
   // Sitemap: nur indexierbare Seiten (Platzhalter, Vorschauen, Warenkorb und interne Seiten bleiben draußen)
   const urls = seiten.filter((s) => s.index).map((s) => seitenUrl(site, s.datei)).sort((a, b) => (a === site.domain + "/" ? -1 : b === site.domain + "/" ? 1 : a.localeCompare(b)));

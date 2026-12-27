@@ -1,8 +1,9 @@
 // Wuffgut – alle Prüfungen in einem Lauf.
-// Aufruf: node _werkzeuge/pruefen.mjs [--schritte bilder,build,statisch,browser,live] [--bericht <ordner>] [--vorher <ordner mit altem Stand>]
+// Aufruf: node _werkzeuge/pruefen.mjs [--schritte bilder,build,statisch,regression,browser,barrierefrei,live] [--bericht <ordner>] [--vorher <ordner mit altem Stand>]
 // Ohne --schritte laufen alle. Ergebnis: <bericht>/pruefung-<schritt>.json und eine Kurzfassung auf der Konsole.
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { WURZEL, bauen } from "./build.mjs";
 import { prueferStatisch } from "./pruefen-statisch.mjs";
 import { bilderErzeugen } from "./bilder.mjs";
@@ -11,7 +12,7 @@ import { prueferBrowser } from "./pruefen-browser.mjs";
 import { prueferBarrierefrei } from "./pruefen-barrierefrei.mjs";
 
 const arg = (n, std) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : std; };
-const schritte = (arg("schritte", "bilder,build,statisch,browser,live")).split(",");
+const schritte = (arg("schritte", "bilder,build,statisch,regression,browser,live")).split(",");
 const bericht = path.resolve(arg("bericht", path.join(WURZEL, "..", "pruefung")));
 const vorher = arg("vorher", null) ? path.resolve(arg("vorher")) : null;
 fs.mkdirSync(bericht, { recursive: true });
@@ -34,6 +35,13 @@ if (schritte.includes("statisch")) {
   console.log(`bestanden: ${s.bestanden.length}, Fehler: ${s.fehler.length}, Hinweise: ${s.hinweise.length}`);
   for (const f of s.fehler) console.log("  FEHLER " + f);
   for (const h of s.hinweise) console.log("  Hinweis " + h);
+}
+if (schritte.includes("regression")) {
+  console.log("== Regressionstests");
+  try {
+    const out = execFileSync(process.execPath, [path.join(WURZEL, "_werkzeuge/regressionstests.mjs"), "--bericht", path.join(bericht, "pruefung-regression.json")], { encoding: "utf8" });
+    console.log(out.split("\n").slice(-3).join("\n"));
+  } catch (e) { console.log((e.stdout || "").split("\n").filter((z) => /FEHLER|Regressionstests:/.test(z)).join("\n") || e.message); process.exitCode = 1; }
 }
 if (schritte.includes("browser")) {
   console.log("== Browser-Prüfungen (" + zeit() + ")");

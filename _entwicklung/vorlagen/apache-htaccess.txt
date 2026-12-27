@@ -8,9 +8,15 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteRule ^_ - [R=404,L]
 RewriteRule \.(md|mjs|yml)$ - [R=404,L]
 # Alte Adressen
-Redirect 301 /spielzeug-zubehoer.html /zubehoer.html
-Redirect 301 /spielzeug-1.html /zubehoer-1.html
 Redirect 301 /kauartikel-beispiel.html /kauartikel-beispiel-b.html
+Redirect 301 /kauspass-2.html /kauspass.html
+Redirect 301 /pflege-2.html /pflege.html
+Redirect 301 /spielzeug-1.html /zubehoer.html
+Redirect 301 /spielzeug-2.html /zubehoer.html
+Redirect 301 /spielzeug-zubehoer.html /zubehoer.html
+Redirect 301 /training-2.html /training.html
+Redirect 301 /trockenfutter-2.html /trockenfutter.html
+Redirect 301 /zubehoer-2.html /zubehoer.html
 
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"

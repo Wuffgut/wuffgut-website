@@ -6,7 +6,7 @@
   "sprache": "de",
   "locale": "de_DE",
   "jahr": "2026",
-  "band": "Vorschau: Der Shop ist noch nicht angebunden. Produkte, Preise und Kontaktdaten sind Platzhalter.",
+  "band": "Vorschau: Der Shop ist noch nicht angebunden. Produkte und Preise sind Platzhalter.",
   "ogBild": { "pfad": "bilder/logo-400.png", "breite": 400, "hoehe": 400, "typ": "image/png", "alt": "Wuffgut Logo: Hund und Napf im Wald" },
   "themeColor": "#1A3C2A",
   "hauptmenue": [
