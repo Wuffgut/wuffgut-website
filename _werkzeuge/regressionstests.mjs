@@ -407,8 +407,31 @@ function testShopAdapter() {
   pruefe("Ausgelieferter Finder-Code enthält den Adapter", lies("assets/finder.min.js").includes("WuffgutProduktQuelle"));
 }
 
+function testNewsletter() {
+  gruppe("13 Newsletter bleibt deaktiviert");
+  const nk = JSON.parse(lies("_quellen/daten/newsletter-konfiguration.json"));
+  const site = JSON.parse(lies("_quellen/daten/site.json"));
+  pruefe("Schalter in Konfiguration und site.json sind aus", nk.aktiv === false && site.newsletter.aktiv === false);
+  pruefe("Keine Dienstadresse, kein Zugangsdatum, kein erfundener Einwilligungstext", nk.shopify.shopDomain === null && nk.shopify.anmeldeweg === null && nk.einwilligung.text === null && !site.newsletter.action);
+  pruefe("Anbieter ist Shopify Messaging, kein eigenes Versandsystem", nk.anbieter === "shopify-messaging");
+  const html = lies("index.html");
+  const form = (html.match(/<form[^>]*data-newsletter[\s\S]*?<\/form>/) || [""])[0];
+  pruefe("Formular ist im Design vorhanden", form.includes('class="formular"') && form.includes('name="email"'));
+  pruefe("E-Mail-Feld und Knopf sind deaktiviert", /<input id="nl-mail"[^>]* disabled/.test(form) && /<button class="knopf" type="submit" disabled/.test(form));
+  pruefe("Honigtopf und Datenschutzlink vorhanden", form.includes('name="website"') && form.includes('href="datenschutz.html"'));
+  pruefe("Verständlicher Hinweis statt Platzhalter-Schild", form.includes("noch nicht freigeschaltet") && !form.includes("Platzhalter"));
+  pruefe("Keine Dienstadresse im Formular", form.includes('action="#newsletter"'));
+  pruefe("Gebaute Seite enthält keine Zugangsdaten", !/shpat_|shpss_|storefrontToken|apiKey/i.test(html));
+  const ctx = { console, document: { getElementById: () => null, dispatchEvent: () => true }, CustomEvent: class { constructor(n, o) { this.type = n; this.detail = o && o.detail; } } };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(lies("_quellen/js/newsletter-quelle.js"), ctx);
+  const Q = ctx.WuffgutNewsletterQuelle;
+  pruefe("Adapter ist vorhanden und nicht aktiv", !!Q && Q.istAktiv() === false);
+  return Q.anmelden("test@example.invalid").then((r) => { pruefe("Adapter sendet nichts und meldet nicht angebunden", r.ok === false && r.zustand === "nicht-angebunden", JSON.stringify(r)); });
+}
+
 try {
-  testBuildHistorie(); testAlteAdressen(); testFinderLogik(); testParameterliste(); testKontakt(); testPlatzhalter(); testShopAdapter();
+  testBuildHistorie(); testAlteAdressen(); testFinderLogik(); testParameterliste(); testKontakt(); testPlatzhalter(); testShopAdapter(); await testNewsletter();
   if (!ohneBrowser) {
     const { browserStarten, server } = await import("./browser.mjs");
     const F = ladeFinderLogik();

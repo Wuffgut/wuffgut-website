@@ -76,7 +76,7 @@ Bausteine im Inhalt (`<!-- @name {json} -->`):
 | `@produktkarte {"url":"kauspass-1.html"}` | Produktkarte aus produkte.json (auch `{"id":"…"}`) |
 | `@kategorien` | Kategorie-Kacheln aus kategorien.json |
 | `@sets` | Set-Karten aus produkte.json (typ set) |
-| `@newsletter` | Newsletter-Formular (Schalter in site.json) |
+| `@newsletter` | Newsletter-Formular (gesperrt, Schalter in site.json und newsletter-konfiguration.json, siehe NEWSLETTER-ANBINDUNG.md) |
 | `@kontakt-kurz` / `@kontakt-karten` | Kontaktmodul der Startseite / der Kontaktseite (Daten aus site.json) |
 | `@finder-filter` / `@finder-liste` | Filter und Trefferliste des Kauartikel-Finders |
 

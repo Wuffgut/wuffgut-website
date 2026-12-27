@@ -47,6 +47,8 @@ Die CSP steht an einer Stelle: `CSP` in `_werkzeuge/build.mjs` (und in den Vorla
 
 ## Newsletter
 
+Die Anbindung über Shopify Messaging ist geplant und vorbereitet, siehe `NEWSLETTER-ANBINDUNG.md` (Integrationsplan, Testkatalog T1 bis T10, Ereignisse). Alles ist AUS.
+
 Das Formular ist vorbereitet, aber gesperrt (`site.json` → `newsletter.aktiv: false`):
 
 - `method="post"`, Feld `email` mit `required`, `maxlength=254`, Autovervollständigung

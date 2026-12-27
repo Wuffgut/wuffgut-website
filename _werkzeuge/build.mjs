@@ -115,7 +115,7 @@ function assetsBauen() {
   const css = CSS_REIHENFOLGE.map((n) => lies(`_quellen/css/${n}.css`)).join("\n");
   const cssMin = "/* Wuffgut – erzeugt aus _quellen/css (lesbare Fassung dort) */\n" + cssMinimieren(css) + "\n";
   const finder = jsMinimieren(lies("_quellen/js/finder-logik.js") + "\n" + lies("_quellen/js/produkt-quelle.js") + "\n" + lies("_quellen/js/finder.js")) + "\n";
-  const seite = jsMinimieren(lies("_quellen/js/seite.js")) + "\n";
+  const seite = jsMinimieren(lies("_quellen/js/newsletter-quelle.js") + "\n" + lies("_quellen/js/seite.js")) + "\n";
   schreib("assets/wuffgut.min.css", cssMin);
   schreib("assets/finder.min.js", finder);
   schreib("assets/seite.min.js", seite);
@@ -198,14 +198,18 @@ const KOMPONENTEN = {
     `<a class="set" href="${esc(p.url)}"><span class="schild">${esc(p.schild)}</span><h3>${esc(p.name)}</h3><p>${esc(p.beschreibung)}</p><span class="weiter">Set ansehen →</span></a>`).join("") + "</div>",
   newsletter: (a, c) => {
     const n = c.site.newsletter, aus = n.aktiv ? "" : " disabled";
+    const nk = liesJson("_quellen/daten/newsletter-konfiguration.json");
+    /* nur Schalter, nie Zugangsdaten */
+    const nkJson = JSON.stringify({ aktiv: !!(n.aktiv && nk.aktiv), shopify: { anmeldeweg: nk.shopify.anmeldeweg } }).replace(/</g, "\\u003c");
     return `<form class="formular" action="${n.aktiv && n.action ? esc(n.action) : "#newsletter"}" method="post" aria-describedby="nl-hinweis" novalidate data-newsletter>
     <label for="nl-mail">Deine E-Mail-Adresse</label>
     <div class="zeile"><input id="nl-mail" name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required maxlength="254" aria-describedby="nl-meldung"${aus}><button class="knopf" type="submit"${aus}>Anmelden</button></div>
     <div class="falle" aria-hidden="true"><label for="nl-website">Dieses Feld bitte leer lassen</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"${aus}></div>
     <p class="meldung" id="nl-meldung" role="status"></p>
     <p class="einwilligung">Hinweise zum Datenschutz stehen in der <a href="${link("datenschutz.html", c.basis)}">Datenschutzerklärung</a>.</p>
-    <p class="hinweis" id="nl-hinweis">${n.aktiv ? "" : '<span class="platzhalter">Platzhalter</span> Die Anmeldung ist noch nicht angebunden. Sie wird erst aktiv, wenn ein Newsletter-Dienst eingerichtet und der Hinweis zum Datenschutz ergänzt ist.'}</p>
-  </form>`;
+    <p class="hinweis" id="nl-hinweis">${n.aktiv ? "" : 'Die Newsletter-Anmeldung ist noch nicht freigeschaltet. Sie startet, sobald der Versand eingerichtet ist.'}</p>
+  </form>
+  <script type="application/json" id="newsletter-konfiguration">${nkJson}</script>`;
   },
   "kontakt-kurz": (a, c) => {
     const k = kontaktWerte(c.site);

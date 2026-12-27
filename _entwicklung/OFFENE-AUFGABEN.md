@@ -40,3 +40,10 @@ Siehe `SHOP-VORBEREITUNG.md`, Abschnitt „Vor dem Shopstart“.
 
 ## Künftige Erweiterungen (keine Fehler)
 Suche, Wunschliste, Empfehlungen, AVIF-Varianten (Canvas im Browser kann AVIF nicht zuverlässig schreiben), Hosting mit echten Sicherheitsheadern.
+
+
+## Newsletter (Shopify Messaging)
+
+- Anmeldeweg wählen und Bestätigungsmail nachweislich auslösen (Testkatalog T2), erst mit echtem Shop möglich.
+- Einwilligungstext und Datenschutzergänzung von der Rechtstexte-Quelle eintragen (nicht von James erfunden).
+- Danach T1 bis T10 durchführen, dann beide Schalter auf true. Details: NEWSLETTER-ANBINDUNG.md.

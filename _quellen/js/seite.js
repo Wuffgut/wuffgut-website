@@ -31,6 +31,8 @@
     if (falle && falle.value) return stopp("");
     if (!mail.value.trim()) return stopp("Bitte gib deine E-Mail-Adresse ein.");
     if (!mail.checkValidity()) return stopp("Das sieht nicht nach einer E-Mail-Adresse aus. Beispiel: du@beispiel.de");
+    var quelle = window.WuffgutNewsletterQuelle;
+    if (!quelle || !quelle.istAktiv()) return stopp("Die Newsletter-Anmeldung ist noch nicht freigeschaltet.");
     if (meldung) meldung.textContent = "Einen Moment, die Anmeldung wird gesendet …";
   });
 })();

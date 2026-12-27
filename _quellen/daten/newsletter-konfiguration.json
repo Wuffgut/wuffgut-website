@@ -1,0 +1,20 @@
+{
+  "_hinweis": "Einstellungen der Newsletter-Anbindung. Der Versand läuft später über Shopify Messaging (Shopify führt Abonnenten, Einwilligungen, Double-Opt-in, Abmeldungen und Versand). Hier entsteht kein eigenes Versandsystem und keine eigene Abonnentendatenbank. Aktuell ist alles AUS, das Formular bleibt deaktiviert. Keine Zugangsdaten in dieser Datei oder im Frontend.",
+  "schemaVersion": 1,
+  "anbieter": "shopify-messaging",
+  "aktiv": false,
+  "shopify": {
+    "shopDomain": null,
+    "anmeldeweg": null,
+    "_anmeldeweg_hinweis": "Noch offen und erst mit echtem Shop zu klären: Storefront API (Mutation customerCreate mit E-Mail-Marketing-Einwilligung) oder das Shopify-Kundenformular. Wichtig ist der Weg, der das Double-Opt-in mit Bestätigungsmail tatsächlich auslöst. Das ist im Testkatalog T2 festgehalten."
+  },
+  "einwilligung": {
+    "text": null,
+    "datenschutzSeite": "datenschutz.html",
+    "_hinweis": "Der Einwilligungstext ist ein Rechtstext und wird nicht von James erfunden. Er kommt von der Rechtstexte-Quelle und wird hier eingetragen, bevor aktiv auf true gesetzt wird."
+  },
+  "ereignisse": {
+    "_hinweis": "Schnittstelle für eine spätere Erweiterung, zum Beispiel ein eigenes KI-gestütztes Marketing- und Kampagnenplanungstool. Die Seite meldet diese Ereignisse als Browser-Ereignisse mit Namen wuffgut:newsletter. Es werden keine Adressen in Ereignisse geschrieben, nur der Zustand.",
+    "namen": ["angefragt", "bestaetigung-ausstehend", "bestaetigt", "abgelehnt", "fehler", "blockiert-nicht-angebunden"]
+  }
+}
